@@ -1,3 +1,5 @@
+import { Text } from "@/shared/ui/text/text";
+import { Title } from "@/shared/ui/title/title";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { auth, yandexConfigured } from "@/features/auth/server";
@@ -14,11 +16,11 @@ export default async function LoginPage({ params, searchParams }: {
   const { error } = await searchParams;
   return (
     <section className="grid max-w-md gap-4">
-      <h1 className="text-3xl font-semibold">{t("entry")}</h1>
-      <p>{t("firstVisit")}</p>
-      {error && <p role="alert">{t("error")}</p>}
+      <Title tag="h1" size="34">{t("entry")}</Title>
+      <Text>{t("firstVisit")}</Text>
+      {error && <Text role="alert">{t("error")}</Text>}
       <SignInButton label={t("continue")} locale={locale} />
-      {!yandexConfigured && <p className="text-muted">{t("unavailable")}</p>}
+      {!yandexConfigured && <Text color="secondary">{t("unavailable")}</Text>}
     </section>
   );
 }

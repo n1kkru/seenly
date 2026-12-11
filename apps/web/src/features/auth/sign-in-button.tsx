@@ -1,5 +1,6 @@
 import { signIn, yandexConfigured } from "./server";
 import { Button } from "@/shared/ui/button";
+import { Text } from "@/shared/ui/text/text";
 
 export function SignInButton({ label, locale }: { label: string; locale: string }) {
   return (
@@ -13,7 +14,7 @@ export function SignInButton({ label, locale }: { label: string; locale: string 
         type="submit"
         disabled={!yandexConfigured}
       >
-        {label}
+        <Text tag="span">{label}</Text>
       </Button>
     </form>
   );

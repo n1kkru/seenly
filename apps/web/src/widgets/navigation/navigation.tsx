@@ -2,6 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/shared/i18n/navigation";
+import "./navigation.scss";
+import { Title } from "@/shared/ui/title/title";
+import { Text } from "@/shared/ui/text/text";
 
 const items = [
   { href: "/", key: "home" as const },
@@ -21,15 +24,15 @@ export function Navigation({ variant }: { variant: "sidebar" | "bottom" }) {
     return (
       <Link key={href} href={href} aria-current={active ? "page" : undefined}
         className={base + " " + (active ? current : "text-muted")}>
-        {t(key)}
+        <Text tag="span">{t(key)}</Text>
       </Link>
     );
   });
   if (sidebar) {
     return (
-      <aside className="hidden border-r border-black/10 bg-nav md:flex md:flex-col md:gap-1 md:p-4 dark:border-white/10">
-        <p className="mb-4 px-3 text-lg font-semibold tracking-tight">Seenly</p>
-        <nav className="flex flex-col gap-1">{links}</nav>
+      <aside className="navigation_sidebar">
+        <Title>Seenly</Title>
+        <nav className="mt-4 flex flex-col gap-1">{links}</nav>
       </aside>
     );
   }

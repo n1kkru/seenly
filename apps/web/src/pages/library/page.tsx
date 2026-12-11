@@ -1,3 +1,5 @@
+import { Text } from "@/shared/ui/text/text";
+import { Title } from "@/shared/ui/title/title";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/features/auth/server";
 import { Link } from "@/shared/i18n/navigation";
@@ -15,10 +17,10 @@ export default async function LibraryPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <Title tag="h1" size="28">{t("title")}</Title>
       {!session?.user && <>
-        <p className="text-muted">{t("needAuth")}</p>
-        <Link href="/login" className="text-accent underline">{account("entry")}</Link>
+        <Text color="secondary">{t("needAuth")}</Text>
+        <Link href="/login" className="text-accent underline"><Text tag="span">{account("entry")}</Text></Link>
       </>}
     </div>
   );

@@ -1,3 +1,5 @@
+import { Text } from "@/shared/ui/text/text";
+import { Title } from "@/shared/ui/title/title";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/shared/i18n/navigation";
 import { auth } from "@/features/auth/server";
@@ -15,17 +17,17 @@ export default async function HomePage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("headline")}</h1>
-      <p className="max-w-xl text-muted">{t("lead")}</p>
+      <Title tag="h1" size="34" className="tracking-tight">{t("headline")}</Title>
+      <Text className="max-w-xl" color="secondary">{t("lead")}</Text>
       <div className="flex flex-wrap gap-3">
         <Link
           href="/search"
           className="rounded-full border border-black/15 px-5 py-2.5 text-sm dark:border-white/15"
         >
-          {t("ctaSearch")}
+          <Text tag="span">{t("ctaSearch")}</Text>
         </Link>
         <Link href={session?.user ? "/me" : "/login"} className="rounded-full bg-foreground px-5 py-2.5 text-sm text-background">
-          {session?.user ? account("myAccount") : account("entry")}
+          <Text tag="span">{session?.user ? account("myAccount") : account("entry")}</Text>
         </Link>
       </div>
     </div>

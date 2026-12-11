@@ -1,0 +1,23 @@
+.page-layout {
+  $top-spacing: 3rem;
+
+  min-height: calc(100vh - $top-spacing);
+  margin-top: $top-spacing;
+
+  &__sidebar {
+    display: none;
+  }
+
+  @media (width >= 48rem) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+
+    &__sidebar {
+      position: sticky;
+      top: 50px;
+      display: flex;
+      justify-content: center;
+      height: max-content;
+    }
+  }
+}

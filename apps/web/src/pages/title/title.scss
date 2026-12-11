@@ -1,0 +1,14 @@
+.season-tabs { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .8rem 0; }
+.season-tabs a, .trailer { border: 1px solid var(--muted); border-radius: .75rem; padding: .65rem .85rem; }
+.season-tabs a[aria-current] { background: var(--foreground); color: var(--background); }
+.title-layout { display: grid; grid-template-columns: minmax(160px,30%) 1fr; gap: 2rem; align-items: start; }
+.title-layout p { margin: .75rem 0; }
+.trailer { display: inline-block; }
+.episodes li { display: grid; gap: .75rem; grid-template-columns: 6rem 1fr auto; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid color-mix(in srgb,var(--muted) 30%,transparent); }
+.title-catalogue footer { display: grid; gap: .4rem; margin-top: 1rem; color: var(--muted); }
+@media (max-width: 600px) {
+  .title-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .title-layout .catalogue-poster { width: min(52vw,210px); }
+  .episodes li { grid-template-columns: 5rem minmax(0,1fr); gap: .25rem; }
+  .episodes time { grid-column: 2; }
+}

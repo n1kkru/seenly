@@ -1,0 +1,176 @@
+.text {
+  &_size {
+    &_80 {
+      line-height: 110%;
+      letter-spacing: -1.6px;
+      font-size: 5rem;
+
+      @media (width < 1201px) {
+        letter-spacing: -1.2px;
+        font-size: 3.75rem;
+      }
+
+      @media (width < 768px) {
+        font-size: 38px;
+        letter-spacing: -0.76px;
+      }
+
+      @media (width < 375px) {
+        font-size: 32px;
+      }
+    }
+
+    &_60 {
+      line-height: 110%;
+      letter-spacing: -1.2px;
+      font-size: 3.75rem;
+
+      @media (width < 1201px) {
+        letter-spacing: -0.88px;
+        font-size: 2.75rem;
+      }
+
+      @media (width < 768px) {
+        font-size: 34px;
+        letter-spacing: -0.68px;
+      }
+
+      @media (width < 375px) {
+        font-size: 30px;
+      }
+    }
+
+    &_32 {
+      font-size: 32px;
+      line-height: 130%;
+
+      @media (width < 1440px) {
+        font-size: 24px;
+      }
+
+      @media (width < 768px) {
+        font-size: 22px;
+      }
+    }
+
+    &_24 {
+      font-size: 24px;
+      line-height: 130%;
+
+      @media (width < 1440px) {
+        font-size: 20px;
+      }
+
+      @media (width < 768px) {
+        font-size: 18px;
+      }
+    }
+
+    &_20 {
+      font-size: 20px;
+      line-height: 130%;
+
+      @media (width < 768px) {
+        font-size: 18px;
+      }
+    }
+
+    &_18 {
+      font-size: 18px;
+      line-height: 140%;
+
+      @media (width < 1201px) {
+        font-size: 16px;
+      }
+    }
+
+    &_16 {
+      font-size: 16px;
+      line-height: 140%;
+
+      @media (width < 768px) {
+        font-size: 14px;
+      }
+    }
+
+    &_14 {
+      font-size: 14px;
+      line-height: 140%;
+
+      @media (width < 1201px) {
+        font-size: 12px;
+      }
+    }
+
+    &_12 {
+      font-size: 12px;
+      line-height: 140%;
+    }
+  }
+
+  &_color {
+    &_primary {
+      color: var(--foreground);
+    }
+
+    &_white {
+      color: #ffffff;
+    }
+
+    &_white-sec {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    &_secondary {
+      color: var(--muted);
+    }
+
+    &_secondary-inverse {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    &_disabled {
+      color: color-mix(in srgb, var(--foreground) 60%, transparent);
+    }
+
+    &_blue {
+      color: #105095;
+    }
+
+    &_grey {
+      color: #363841;
+    }
+  }
+
+  &_weight {
+    &_300 {
+      font-weight: 300;
+    }
+
+    &_400 {
+      font-weight: 400;
+    }
+
+    &_500 {
+      font-weight: 500;
+    }
+
+    &_600 {
+      font-weight: 600;
+    }
+
+    &_700 {
+      font-weight: 700;
+    }
+
+    &_800 {
+      font-weight: 800;
+    }
+  }
+
+  sup,
+  sub {
+    font-size: 0.6875rem;
+    line-height: 100%;
+  }
+}

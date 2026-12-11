@@ -1,5 +1,6 @@
 "use client";
 
+import { Text } from "@/shared/ui/text/text";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -13,15 +14,15 @@ export function ThemeToggle({ label }: { label: string }) {
 
   if (!ready) {
     return (
-      <p className="text-sm text-muted">
+      <Text size="14" color="secondary">
         {label}
-      </p>
+      </Text>
     );
   }
 
   return (
     <label className="flex flex-col gap-2 text-sm">
-      {label}
+      <Text tag="span">{label}</Text>
       <select
         className="rounded-lg border border-black/15 bg-background px-3 py-2 dark:border-white/15"
         value={theme}

@@ -8,6 +8,7 @@ import { Navigation } from "@/widgets/navigation/navigation";
 import { Providers } from "@/app/providers";
 import { routing } from "@/shared/i18n/routing";
 import "@/shared/styles/globals.css";
+import "@/shared/styles/globals.scss";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],

@@ -1,3 +1,4 @@
+import "./catalogue-poster.scss";
 import Image from "next/image";
 export function CataloguePoster({path}:{path?:string|null}) {
   return path

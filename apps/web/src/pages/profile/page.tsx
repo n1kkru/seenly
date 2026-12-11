@@ -1,3 +1,5 @@
+import { Text } from "@/shared/ui/text/text";
+import { Title } from "@/shared/ui/title/title";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/shared/i18n/navigation";
 import { auth, signOut } from "@/features/auth/server";
@@ -17,19 +19,19 @@ export default async function MePage({
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <Title tag="h1" size="28">{t("title")}</Title>
       {session?.user ? <>
-        <p>{session.user.name}</p>
-        <p>{session.user.email}</p>
+        <Text>{session.user.name}</Text>
+        <Text>{session.user.email}</Text>
         <form action={async () => {
           "use server";
           await signOut({ redirectTo: locale === "en" ? "/en" : "/" });
         }}>
-          <Button type="submit" variant="outline">{account("signOut")}</Button>
+          <Button type="submit" variant="outline"><Text tag="span">{account("signOut")}</Text></Button>
         </form>
-      </> : <Link href="/login" className="text-accent underline">{account("entry")}</Link>}
+      </> : <Link href="/login" className="text-accent underline"><Text tag="span">{account("entry")}</Text></Link>}
       <Link href="/settings" className="text-sm text-accent underline">
-        {nav("title")}
+        <Text tag="span">{nav("title")}</Text>
       </Link>
     </div>
   );

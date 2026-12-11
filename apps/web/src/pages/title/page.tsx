@@ -1,3 +1,7 @@
+import { Text } from "@/shared/ui/text/text";
+import { Title } from "@/shared/ui/title/title";
+import "@/shared/styles/catalogue.scss";
+import "./title.scss";
 import {notFound} from "next/navigation";
 import {getTranslations,setRequestLocale} from "next-intl/server";
 import {Link} from "@/shared/i18n/navigation";
@@ -11,10 +15,10 @@ export default async function TitlePage({params,searchParams}:{
   if((type!=="movie" && type!=="tv") || !/^[1-9]\d{0,9}$/.test(id)) notFound();
   setRequestLocale(locale);
   const t=await getTranslations("catalogue");
-  const back=<Link href="/search">← {t("back")}</Link>;
+  const back=<Link href="/search"><Text tag="span">← {t("back")}</Text></Link>;
   let title;
   try { title=await getTitle(type,Number(id),locale); }
-  catch { return <section className="catalogue">{back}<p role="alert">{t("error")}</p></section>; }
+  catch { return <section className="catalogue">{back}<Text role="alert">{t("error")}</Text></section>; }
   if(!title) notFound();
   const seasons=title.seasons ?? [];
   const {season}=await searchParams;
@@ -28,29 +32,29 @@ export default async function TitlePage({params,searchParams}:{
   const trailer=title.videos?.results.find(v=>v.type==="Trailer" && v.site==="YouTube" && /^[\w-]+$/.test(v.key));
   const cast=title.credits?.cast.slice(0,8).map(x=>x.name);
   const path="/title/"+type+"/"+id;
-  return <article className="catalogue">
+  return <article className="catalogue title-catalogue">
     {back}
-    {isPreview() && <p className="subtle">{t("preview")}</p>}
+    {isPreview() && <Text size="14" color="secondary">{t("preview")}</Text>}
     <div className="title-layout">
       <CataloguePoster path={title.poster_path}/>
       <div>
-        <p className="subtle">{[t(type),year(title),...(title.genres??[]).map(x=>x.name)].filter(Boolean).join(" · ")}</p>
-        <h1>{displayName(title)}</h1>
-        {title.overview && <p>{title.overview}</p>}
-        <p><b>{t("score")}</b> {title.vote_count && title.vote_average!=null ? title.vote_average.toFixed(1)+" / 10" : t("unknown")}</p>
-        {!!cast?.length && <p><b>{t("cast")}</b> {cast.join(", ")}</p>}
-        {trailer && <a className="trailer" href={"https://www.youtube.com/watch?v="+trailer.key}>{t("trailer")} ↗</a>}
+        <Text size="14" color="secondary">{[t(type),year(title),...(title.genres??[]).map(x=>x.name)].filter(Boolean).join(" · ")}</Text>
+        <Title tag="h1" size="40">{displayName(title)}</Title>
+        {title.overview && <Text>{title.overview}</Text>}
+        <Text><Text tag="b">{t("score")}</Text> {title.vote_count && title.vote_average!=null ? title.vote_average.toFixed(1)+" / 10" : t("unknown")}</Text>
+        {!!cast?.length && <Text><Text tag="b">{t("cast")}</Text> {cast.join(", ")}</Text>}
+        {trailer && <a className="trailer" href={"https://www.youtube.com/watch?v="+trailer.key}><Text tag="span">{t("trailer")} ↗</Text></a>}
       </div>
     </div>
     {type==="tv" && <section>
-      <h2>{t("episodes")}</h2>
+      <Title tag="h2" size="24">{t("episodes")}</Title>
       <nav className="season-tabs" aria-label={t("episodes")}>{seasons.map(s=><Link key={s.season_number}
         aria-current={s.season_number===selected?.season_number?"page":undefined}
-        href={{pathname:path,query:{season:s.season_number}}} scroll={false}>{s.name}</Link>)}</nav>
-      {seasonFailed ? <p role="alert">{t("error")}</p> : !episodes.length ? <p>{t("empty")}</p> :
-      <ol className="episodes">{episodes.map(e=><li key={e.episode_number}><span>{t("episode")} {e.episode_number}</span>
-        <strong>{e.name}</strong>{e.air_date && <time dateTime={e.air_date}>{new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(e.air_date))}</time>}</li>)}</ol>}
+        href={{pathname:path,query:{season:s.season_number}}} scroll={false}><Text tag="span">{s.name}</Text></Link>)}</nav>
+      {seasonFailed ? <Text role="alert">{t("error")}</Text> : !episodes.length ? <Text>{t("empty")}</Text> :
+      <ol className="episodes">{episodes.map(e=><li key={e.episode_number}><Text tag="span" size="14" color="secondary">{t("episode")} {e.episode_number}</Text>
+        <Text tag="strong">{e.name}</Text>{e.air_date && <Text tag="time" size="14" color="secondary" dateTime={e.air_date}>{new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(e.air_date))}</Text>}</li>)}</ol>}
     </section>}
-    <footer><a href={"https://www.themoviedb.org/"+type+"/"+id}>{t("source")} ↗</a><small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small></footer>
+    <footer><a href={"https://www.themoviedb.org/"+type+"/"+id}><Text tag="span">{t("source")} ↗</Text></a><Text tag="small">This product uses the TMDB API but is not endorsed or certified by TMDB.</Text></footer>
   </article>;
 }

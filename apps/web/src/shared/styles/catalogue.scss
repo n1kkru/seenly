@@ -1,0 +1,6 @@
+.catalogue { display: grid; gap: 1.25rem; min-width: 0; }
+.catalogue a { color: var(--accent); }
+.catalogue :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .catalogue { padding-bottom: env(safe-area-inset-bottom); }
+}

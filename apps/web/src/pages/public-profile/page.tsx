@@ -1,3 +1,5 @@
+import { Text } from "@/shared/ui/text/text";
+import { Title } from "@/shared/ui/title/title";
 export default async function PublicProfilePage({
   params,
 }: {
@@ -6,8 +8,8 @@ export default async function PublicProfilePage({
   const { username } = await params;
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold">@{username}</h1>
-      <p className="text-sm text-muted">Public library shell. Ratings visible, Want list hidden.</p>
+      <Title tag="h1" size="28">@{username}</Title>
+      <Text size="14" color="secondary">Public library shell. Ratings visible, Want list hidden.</Text>
     </div>
   );
 }
