@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: seenly
+      POSTGRES_PASSWORD: seenly
+      POSTGRES_DB: seenly
+    ports:
+      - "5432:5432"
+    volumes:
+      - seenly_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seenly -d seenly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Production-shaped services (filled in when deploying to VPS):
+  # app:
+  # worker:
+  # caddy:
+
+volumes:
+  seenly_pg:

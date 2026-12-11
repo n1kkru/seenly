@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Seenly",
+    "description": "A tracker for movies and series you have watched"
+  },
+  "nav": {
+    "home": "Home",
+    "search": "Search",
+    "library": "Library",
+    "profile": "Profile"
+  },
+  "home": {
+    "headline": "Track what you watch",
+    "lead": "Title pages work without an account. Your tracker, episode progress, and Want list need Yandex ID.",
+    "ctaSearch": "Search titles",
+    "ctaSignIn": "Sign in with Yandex"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Movie or series title",
+    "results": "Search results",
+    "examples": "Try a title",
+    "none": "No titles match your search.",
+    "submit": "Search"
+  },
+  "library": {
+    "title": "Library",
+    "needAuth": "Sign in to keep a library."
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "language": "Language",
+    "privacy": "Default privacy: public profile, visible ratings, hidden Want list."
+  },
+  "profile": {
+    "title": "Profile",
+    "pickUsername": "After sign-in you pick a username so the public profile can exist."
+  },
+  "catalogue": {
+    "source": "View on TMDB",
+    "back": "Back to search",
+    "tv": "Series",
+    "error": "The catalogue is temporarily unavailable. Please try again later.",
+    "empty": "Episode details are not available yet.",
+    "cast": "Cast",
+    "episode": "Episode",
+    "episodes": "Seasons and episodes",
+    "unknown": "Unavailable",
+    "movie": "Movie",
+    "score": "TMDB rating",
+    "trailer": "Watch trailer",
+    "preview": "Preview catalogue · 2 titles"
+  },
+  "account": {
+    "signOut": "Sign out",
+    "myAccount": "My profile",
+    "error": "Sign-in could not be completed. Please try again.",
+    "entry": "Sign in or register",
+    "firstVisit": "Continue with Yandex ID. Seenly creates your account on your first visit and opens your profile when you return.",
+    "unavailable": "Yandex sign-in is temporarily unavailable.",
+    "continue": "Continue with Yandex ID"
+  }
+}

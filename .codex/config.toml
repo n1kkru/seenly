@@ -1,0 +1,8 @@
+[mcp_servers.serena]
+command = 'C:\Users\User\Desktop\pet\seenly\.seenly-tools\serena\Scripts\serena.exe'
+args = ["start-mcp-server", "--context", "codex", "--project", ".", "--enable-web-dashboard", "false"]
+cwd = 'C:\Users\User\Desktop\pet\seenly'
+startup_timeout_sec = 120
+
+[mcp_servers.serena.env]
+SERENA_HOME = 'C:\Users\User\Desktop\pet\seenly\.seenly-tools\serena-state'

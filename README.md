@@ -1,0 +1,76 @@
+# Seenly
+
+Трекер просмотренных фильмов и сериалов. Pet-проект: Next.js PWA, Prisma, PostgreSQL.
+
+## Стек
+
+- Приложение: Next.js (App Router) + TypeScript + Tailwind + PWA
+- Состояние: TanStack Query + Zustand
+- Auth: Auth.js + Яндекс ID
+- Данные: PostgreSQL + Prisma
+- Монорепа: Turborepo (`apps/web`, `apps/worker`, `packages/db`, `packages/shared`)
+- Деплой: свой VPS (Docker Compose: app + worker + Postgres + Caddy)
+
+## Правила продукта (MVP)
+
+- Профиль публичный, оценки видны, список «Хочу» скрыт
+- RU-интерфейс: `title` TMDB `language=ru`, фолбэк en / original
+- Adult-контент TMDB не фильтруем на старте
+- Общая оценка сериала = ceil(среднее по оценённым сезонам), пока не задана вручную
+- Офлайн: last-write-wins по полю; кэш только открытых/добавленных тайтлов
+
+## Структура репозитория
+
+```text
+apps/
+  web/                     веб-приложение Next.js и PWA
+    app/                   маршруты App Router, favicon и обработчик Auth.js
+    pages/                 служебный каталог Next.js с пояснением
+    middleware.ts          определение локали запроса
+    public/                публичные иконки и PWA-манифест
+    src/
+      app/                 сборка приложения, провайдеры и layout локали
+      pages/               home, search, title, library, login, profile,
+                           public-profile, settings
+      widgets/
+        navigation/        боковая навигация и нижние вкладки
+      features/
+        auth/              вход через Яндекс, сессия и серверный Auth.js
+        offline-sync/      состояние очереди офлайн-действий
+      entities/
+        title/             фильмы и сериалы: TMDB, сезоны, эпизоды, постер
+      shared/
+        ui/                базовые элементы управления, включая Button
+        layouts/           общий PageLayout с местами для навигации и контента
+        styles/            глобальные стили и адаптивные правила
+        theme/             переключатель темы
+        scripts/           общие утилиты и правила офлайн-доступа
+        i18n/              маршрутизация по языку и словари ru/en
+  worker/                  фоновые задачи
+packages/
+  db/                      Prisma, схема PostgreSQL и миграции
+  shared/                  общие для монорепозитория правила предметной области
+```
+
+Для нового экрана создайте модуль в `src/pages` и экспортируйте его из соответствующего `app/.../page.tsx`. Например, маршрут `app/[locale]/search/page.tsx` открывает экран `src/pages/search/page.tsx`, который использует каталог из `entities/title`. Корневой `pages/` резервирует имя Pages Router, чтобы Next.js не публиковал модули FSD как дополнительные URL.
+
+Зависимости направлены сверху вниз: `app → pages → widgets → features → entities → shared`. Слой может обращаться напрямую к любому нижележащему. Например, `src/app` передаёт навигационный виджет в общий `shared/layouts/PageLayout` как параметры. Публичные ресурсы с постоянным URL храните в `public/`; для изображений, импортируемых в код и общих для нескольких экранов, используйте `shared/assets/` при их появлении.
+
+## Локальный запуск
+
+1. Скопируйте `.env.example` → `.env` и `.env.local` в `apps/web` (ключи TMDB и Яндекс можно позже).
+2. `docker compose up -d postgres` (нужен Docker Desktop)
+3. `pnpm install`
+4. `pnpm db:generate`
+5. `pnpm --filter @seenly/db migrate:deploy` (или `pnpm db:migrate` при разработке)
+6. `pnpm dev`
+
+Web: http://localhost:3000
+
+Ключ TMDB держите только на сервере. На карточках нужна атрибуция TMDB.
+
+## Регистрация и вход
+
+Откройте `/login` и продолжите через Яндекс ID. При первом входе Auth.js создаёт аккаунт в PostgreSQL, при повторном находит его по идентификатору Яндекса. Выйти можно из своего профиля на `/me`.
+
+Для локального запуска зарегистрируйте веб-приложение в [Яндекс OAuth](https://oauth.yandex.ru/) с Redirect URI `http://localhost:3000/api/auth/callback/yandex` и доступом `login:info`. В `apps/web/.env.local` задайте `AUTH_YANDEX_ID`, `AUTH_YANDEX_SECRET`, случайный `AUTH_SECRET` и `DATABASE_URL` той же базы, в которую применены миграции.
