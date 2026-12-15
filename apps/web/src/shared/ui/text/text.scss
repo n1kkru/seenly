@@ -114,11 +114,11 @@
     }
 
     &_white {
-      color: #ffffff;
+      color: #fff;
     }
 
     &_white-sec {
-      color: rgba(255, 255, 255, 0.6);
+      color: rgb(255 255 255 / 60%);
     }
 
     &_secondary {
@@ -126,7 +126,7 @@
     }
 
     &_secondary-inverse {
-      color: rgba(255, 255, 255, 0.8);
+      color: rgb(255 255 255 / 80%);
     }
 
     &_disabled {

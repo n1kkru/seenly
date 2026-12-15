@@ -3,7 +3,9 @@
   --foreground: #171717;
   --muted: #5c5c5c;
   --accent: #1d4ed8;
-  --nav: #ffffff;
+  --nav: #fff;
+  --bg-accent: #002f55;
+  --bg-accent-hover: #09385e;
 }
 
 .dark {
@@ -12,4 +14,6 @@
   --muted: #a3a3a3;
   --accent: #93c5fd;
   --nav: #141414;
+  --bg-accent: #002f55;
+  --bg-accent-hover: #09385e;
 }

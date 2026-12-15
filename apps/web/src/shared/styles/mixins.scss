@@ -1,0 +1,42 @@
+@use "sass:map";
+
+$breakpoints: (
+  xxl: 1920px,
+  ll: 1440px,
+  d: 1201px,
+  t: 1024px,
+  lg: 992px,
+  m: 768px,
+  s: 576px,
+  xs: 360px,
+);
+
+@function breakpoint($variant: d) {
+  @return map.get($breakpoints, $variant);
+}
+
+@function media($direction: ">", $variant: d) {
+  @if $direction == ">" {
+    @return "(min-width: #{breakpoint($variant) + 1px})";
+  } @else if $direction == ">=" {
+    @return "(min-width: #{breakpoint($variant)})";
+  } @else if $direction == "<" {
+    @return "(max-width: #{breakpoint($variant) - 1px})";
+  } @else if $direction == "<=" {
+    @return "(max-width: #{breakpoint($variant)})";
+  } @else if $direction == "mt" {
+    @return "(min-width: #{breakpoint(m)}) and (max-width: #{breakpoint(t) - 1px})";
+  } @else if $direction == "td" {
+    @return "(min-width: #{breakpoint(t)}) and (max-width: #{breakpoint(d) - 1px})";
+  } @else if $direction == "md" {
+    @return "(min-width: #{breakpoint(m)}) and (max-width: #{breakpoint(d) - 1px})";
+  }
+}
+
+@mixin hover() {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

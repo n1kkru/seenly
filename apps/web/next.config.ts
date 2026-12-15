@@ -5,6 +5,9 @@ const requestConfig = "./src/shared/i18n/request.ts";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  sassOptions: {
+    loadPaths: [path.join(__dirname, "src/shared/styles")],
+  },
   transpilePackages: ["@seenly/db", "@seenly/shared"],
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },

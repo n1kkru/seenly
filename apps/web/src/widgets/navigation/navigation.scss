@@ -1,6 +1,45 @@
-.navigation_sidebar {
-  width: min(100%, 300px);
-  padding: 25px;
-  background-color: #002f55;
-  border-radius: 25px;
+@use 'mixins' as *;
+
+.navigation {
+  &_sidebar {
+    width: min(100%, 300px);
+    padding: 25px;
+    background-color: var(--bg-accent, #002f55);
+    border-radius: 25px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    width: 100%;
+    border-radius: 8px;
+    padding: 8px;
+    transition: 0.2s ease-in;
+
+    &-icon {
+      flex: none;
+      width: 1em;
+      height: 1em;
+      opacity: 0;
+      transition: 0.2s ease-in;
+    }
+
+    &.active {
+      background-color: var(--bg-accent-hover);
+    }
+
+    &.active .navigation__icon,
+    &:focus-visible .navigation__icon {
+      opacity: 1;
+    }
+
+    @include hover {
+      background-color: var(--bg-accent-hover);
+      .navigation__link-icon {
+        opacity: 1;
+      }
+    }
+  }
 }

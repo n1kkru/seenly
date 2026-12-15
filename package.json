@@ -6,6 +6,7 @@
     "dev": "turbo dev",
     "build": "turbo build",
     "lint": "turbo lint",
+    "lint:styles": "stylelint \"apps/web/src/**/*.{css,scss}\"",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "db:generate": "pnpm --filter @seenly/db generate",
@@ -13,6 +14,9 @@
     "db:studio": "pnpm --filter @seenly/db studio"
   },
   "devDependencies": {
+    "@front-cmdt/format": "^1.6.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
     "turbo": "^2.11.10"
   }
 }

@@ -1,0 +1,8 @@
+.next/
+.turbo/
+.seenly-tools/
+.agents/
+.codex/
+dist/
+coverage/
+pnpm-lock.yaml
