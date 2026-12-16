@@ -1,0 +1,15 @@
+.account-page {
+  display: grid;
+  gap: 24px;
+  padding: 0 clamp(16px, 3vw, 36px) 32px;
+  overflow-wrap: anywhere;
+  &__header {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__tools { display: flex; align-items: center; gap: 18px; }
+  &__tools a { color: var(--accent); }
+}

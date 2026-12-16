@@ -1,0 +1,67 @@
+.watching {
+  min-width: 0;
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  h2 { margin-right: auto; font-size: 26px; font-weight: 700; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: var(--nav);
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    font-size: 26px;
+    line-height: 1;
+    &:disabled { opacity: .55; cursor: progress; }
+    &:hover { outline: 2px solid currentColor; }
+  }
+  &__rail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+  }
+  &__slide {
+    flex: 0 0 min(82%, 460px);
+    &:only-child { flex-basis: min(100%, 620px); }
+    min-width: 0;
+    min-height: 230px;
+    position: relative;
+    isolation: isolate;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 22px;
+    color: white;
+    background: #193550;
+    img { object-fit: cover; z-index: -2; }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(175deg, #04102208, #041022a8 50%, #041022fa);
+    }
+    a {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      padding: 32px 76px 22px 20px;
+      overflow-wrap: anywhere;
+      &:focus-visible { outline: 3px solid #a0f1d2; outline-offset: -4px; }
+    }
+    h3 { font-size: 22px; font-weight: 700; line-height: 1.15; }
+    small { margin: 10px 0 3px; color: #a0f1d2; font-weight: 600; }
+    p, time { font-size: 14px; }
+    button { position: absolute; bottom: 20px; right: 18px; background: #a0f1d2; color: #09382e; }
+    svg { width: 24px; }
+    [role="alert"] { position: absolute; top: 8px; left: 8px; padding: 6px; background: #592332; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      img { transition: transform .3s; }
+      &:hover img { transform: scale(1.045); }
+    }
+  }
+}

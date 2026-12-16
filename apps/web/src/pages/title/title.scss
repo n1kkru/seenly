@@ -1,15 +1,40 @@
 .season-tabs { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .8rem 0; }
 .season-tabs a, .trailer { border: 1px solid var(--muted); border-radius: .75rem; padding: .65rem .85rem; }
 .season-tabs a[aria-current] { background: var(--foreground); color: var(--background); }
-.title-layout { display: grid; grid-template-columns: minmax(160px,30%) 1fr; gap: 2rem; align-items: start; }
-.title-layout p { margin: .75rem 0; }
+.title-layout {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(130px, 24%) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(20px, 4vw, 48px);
+  align-items: center;
+  background: #122d44;
+  color: #fff;
+  overflow: hidden;
+  border-radius: 24px;
+  &__scene { object-fit: cover; z-index: -2; }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(95deg, #051725e8, #051725bd 64%, #05172566);
+  }
+  .catalogue-poster { box-shadow: 0 12px 30px #0006; }
+  &__summary { display: grid; gap: 16px; overflow-wrap: anywhere; }
+  &__summary b { color: #ffda84; }
+  &__details { display: grid; gap: 14px; justify-items: start; line-height: 1.65; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .season-tabs a:hover, .trailer:hover { background: var(--bg-accent-hover); color: white; }
+}
 .trailer { display: inline-block; }
-.episodes li { display: grid; gap: .75rem; grid-template-columns: 6rem 1fr auto; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid color-mix(in srgb,var(--muted) 30%,transparent); }
 .title-catalogue footer { display: grid; gap: .4rem; margin-top: 1rem; color: var(--muted); }
 
 @media (width <= 600px) {
-  .title-layout { grid-template-columns: 1fr; gap: 1rem; }
-  .title-layout .catalogue-poster { width: min(52vw,210px); }
-  .episodes li { grid-template-columns: 5rem minmax(0,1fr); gap: .25rem; }
-  .episodes time { grid-column: 2; }
+  .title-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .title-layout .catalogue-poster { width: min(36vw,160px); }
+  .title-layout::before { background: linear-gradient(#05172550, #051725f5 68%); }
+  .title-layout .list-actions button { padding: 0 10px; font-size: 13px; }
 }

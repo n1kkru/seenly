@@ -1,0 +1,46 @@
+.rating-picker {
+  min-width: 0;
+  legend { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+  > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 480px; }
+  button { min-height: 40px; font-size: 14px; cursor: pointer; }
+  > div button {
+    border-radius: 10px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    &[aria-pressed="true"] { background: #ffda84; color: #281f0c; font-weight: 700; }
+    &:hover { outline: 1px solid currentColor; }
+  }
+  &__reset { text-decoration: underline; text-underline-offset: 3px; }
+  @media (width < 640px), (768px <= width < 1000px) {
+    > div { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+}
+
+.episode-tracker {
+  margin-top: 20px;
+  progress { width: 100%; height: 8px; accent-color: #168d72; }
+  &__summary, [role="group"] { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  &__summary strong { margin-right: auto; }
+  button {
+    font-size: 14px;
+    min-height: 40px;
+    border-radius: 12px;
+    padding: 6px 12px;
+    background: color-mix(in srgb, var(--foreground) 7%, transparent);
+    cursor: pointer;
+    &[aria-pressed="true"] { background: #a0f1d2; color: #09382e; }
+    &:disabled { cursor: default; opacity: .7; }
+    &:enabled:hover { outline: 1px solid var(--accent); }
+  }
+  .episodes li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    > div:first-child { flex: 1 1 210px; overflow-wrap: anywhere; }
+    small { color: var(--muted); }
+    strong { display: block; }
+  }
+}

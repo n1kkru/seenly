@@ -2,6 +2,8 @@
 
 .navigation {
   &_sidebar {
+    color: #fff;
+    .title { color: inherit; }
     width: min(100%, 300px);
     padding: 25px;
     background-color: var(--bg-accent, #002f55);
@@ -27,6 +29,7 @@
     }
 
     &.active {
+      color: #fff;
       background-color: var(--bg-accent-hover);
     }
 
@@ -36,6 +39,7 @@
     }
 
     @include hover {
+      color: #fff;
       background-color: var(--bg-accent-hover);
       .navigation__link-icon {
         opacity: 1;

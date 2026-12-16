@@ -1,9 +1,7 @@
-export const MOVIE_STATUSES = ["WANT", "WATCHED", "LOVED", "REGRET"] as const;
+export const MOVIE_STATUSES = ["WANT", "WATCHED"] as const;
 export const TV_STATUSES = [
   "WANT",
   "WATCHED",
-  "LOVED",
-  "REGRET",
   "WATCHING",
   "DROPPED",
 ] as const;
@@ -20,4 +18,8 @@ export function isStatusAllowedForType(
     return (MOVIE_STATUSES as readonly string[]).includes(status);
   }
   return (TV_STATUSES as readonly string[]).includes(status);
+}
+
+export function currentStatus(status: UserTitleStatus | "LOVED" | "REGRET" | null) {
+  return status === "LOVED" || status === "REGRET" ? "WATCHED" : status;
 }

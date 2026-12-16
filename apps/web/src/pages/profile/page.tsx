@@ -4,11 +4,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/shared/i18n/navigation";
 import { auth, signOut } from "@/features/auth/server";
 import { Button } from "@/shared/ui/button";
+import { PersonalLists } from "@/widgets/personal-lists/personal-lists";
+import "./profile.scss";
 
 export default async function MePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ list?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -18,21 +22,26 @@ export default async function MePage({
   const nav = await getTranslations("settings");
 
   return (
-    <div className="flex flex-col gap-4">
-      <Title tag="h1" size="28">{t("title")}</Title>
-      {session?.user ? <>
-        <Text>{session.user.name}</Text>
-        <Text>{session.user.email}</Text>
-        <form action={async () => {
-          "use server";
-          await signOut({ redirectTo: locale === "en" ? "/en" : "/" });
-        }}>
-          <Button type="submit" variant="outline"><Text tag="span">{account("signOut")}</Text></Button>
-        </form>
-      </> : <Link href="/login" className="text-accent underline"><Text tag="span">{account("entry")}</Text></Link>}
-      <Link href="/settings" className="text-sm text-accent underline">
-        <Text tag="span">{nav("title")}</Text>
-      </Link>
+    <div className="account-page">
+      <header className="account-page__header">
+        <div>
+          <Title tag="h1" size="28">{t("title")}</Title>
+          {session?.user?.name && <Text>{session.user.name}</Text>}
+          {session?.user?.email && <Text>{session.user.email}</Text>}
+        </div>
+        <div className="account-page__tools">
+          {session?.user ? (
+            <form action={async () => {
+              "use server";
+              await signOut({ redirectTo: locale === "en" ? "/en" : "/" });
+            }}>
+              <Button type="submit" variant="outline">{account("signOut")}</Button>
+            </form>
+          ) : <Link href="/login">{account("entry")}</Link>}
+          <Link href="/settings">{nav("title")}</Link>
+        </div>
+      </header>
+      {session?.user && <PersonalLists userId={session.user.id} path="/me" list={(await searchParams).list} />}
     </div>
   );
 }

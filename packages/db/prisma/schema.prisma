@@ -105,7 +105,7 @@ model VerificationToken {
 
 model Title {
   id               String           @id @default(cuid())
-  tmdbId           Int?             @unique
+  tmdbId           Int?
   type             TitleType
   source           TitleSource      @default(TMDB)
   moderationStatus ModerationStatus @default(APPROVED)
@@ -128,6 +128,8 @@ model Title {
   userTitles     UserTitle[]
   episodeWatches EpisodeWatch[]
   seasonCache    SeasonCache[]
+
+  @@unique([type, tmdbId])
 }
 
 /// TMDB season/episode metadata cache. User progress lives in EpisodeWatch.
@@ -149,7 +151,7 @@ model UserTitle {
   id               String          @id @default(cuid())
   userId           String
   titleId          String
-  status           UserTitleStatus
+  status           UserTitleStatus?
   /// Manual overall score 1–10. Null means derive from season ratings (ceil avg).
   rating           Int?
   ratingManual     Boolean         @default(false)

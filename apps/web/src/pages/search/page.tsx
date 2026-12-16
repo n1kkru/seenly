@@ -1,10 +1,12 @@
+import { SearchForm } from "@/features/search/search-form";
 import { Text } from "@/shared/ui/text/text";
 import { Title } from "@/shared/ui/title/title";
 import "@/shared/styles/catalogue.scss";
 import "./search.scss";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import {Link} from "@/shared/i18n/navigation";
-import {CataloguePoster} from "@/entities/title/ui/catalogue-poster";
+import { loadMemberships } from "@/features/library/read";
+import { TitleGrid, type Card } from "@/widgets/title-grid/title-grid";
 import {displayName,isPreview,searchTitles,year,type Title as CatalogueTitle} from "@/entities/title/api/tmdb";
 
 export default async function SearchPage({params,searchParams}:{
@@ -22,22 +24,23 @@ export default async function SearchPage({params,searchParams}:{
     try { results=await searchTitles(query,locale); } catch { failed=true; }
   }
   const examples=locale==="ru"?["Интерстеллар","Шерлок"]:["Interstellar","Sherlock"];
+  const { signedIn, statuses } = await loadMemberships(results.map(item => item.id));
+  const cards: Card[] = results.map(item => ({
+    id: item.id,
+    kind: item.media_type === "tv" ? "tv" : "movie",
+    name: displayName(item),
+    year: year(item),
+    poster: item.poster_path,
+    score: item.vote_count ? item.vote_average : null,
+    status: statuses.get(item.media_type + "/" + item.id) ?? null,
+  }));
   return <section className="catalogue">
     <Title tag="h1" size="40">{t("title")}</Title>
-    <form className="catalogue-form" role="search">
-      <input type="search" name="q" defaultValue={query} maxLength={200} aria-label={t("placeholder")} placeholder={t("placeholder")} required />
-      <button><Text tag="span">{t("submit")}</Text></button>
-    </form>
+    <SearchForm query={query} />
     {isPreview() && <Text size="14" color="secondary">{c("preview")}</Text>}
     {!query && <div className="examples"><Text tag="span">{t("examples")}</Text> {examples.map(name=><Link key={name} href={{pathname:"/search",query:{q:name}}}><Text tag="span">{name}</Text></Link>)}</div>}
     {query && <Title tag="h2" size="24">{t("results")}</Title>}
     {failed ? <Text role="alert">{c("error")}</Text> : query && !results.length ? <Text>{t("none")}</Text> : null}
-    <ul className="result-grid">{results.map(item=><li key={item.media_type+"-"+item.id}>
-      <Link href={"/title/"+item.media_type+"/"+item.id}>
-        <CataloguePoster path={item.poster_path}/>
-        <Text tag="strong">{displayName(item)}</Text>
-        <Text tag="span" size="14" color="secondary">{[c(item.media_type==="tv"?"tv":"movie"),year(item)].filter(Boolean).join(" · ")}</Text>
-      </Link>
-    </li>)}</ul>
+    <TitleGrid items={cards} signedIn={signedIn} />
   </section>;
 }

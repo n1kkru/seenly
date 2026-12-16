@@ -1,0 +1,35 @@
+.personal-lists {
+  nav {
+    display: flex;
+    gap: 0 18px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    margin-bottom: 24px;
+
+    a {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      font-size: clamp(14px, 3vw, 17px);
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+      &[aria-current], &:hover { color: var(--foreground); border-color: var(--accent); }
+    }
+    span {
+      border-radius: 20px;
+      padding: 2px 9px;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent);
+      font-size: 13px;
+    }
+  }
+  &__empty {
+    text-align: center;
+    padding: 48px 16px;
+    background: var(--nav);
+    border-radius: 20px;
+    a { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; }
+  }
+}

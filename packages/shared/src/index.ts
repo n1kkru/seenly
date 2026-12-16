@@ -1,5 +1,6 @@
 export { DEFAULT_PRIVACY } from "./privacy";
 export {
+  currentStatus,
   MOVIE_STATUSES,
   TV_STATUSES,
   isStatusAllowedForType,

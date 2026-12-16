@@ -1,0 +1,7 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 0 clamp(16px, 3vw, 36px) calc(84px + env(safe-area-inset-bottom));
+}

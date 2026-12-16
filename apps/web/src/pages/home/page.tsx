@@ -1,3 +1,5 @@
+import "./home.scss";
+import { Watching } from "@/widgets/watching/watching";
 import { Text } from "@/shared/ui/text/text";
 import { Title } from "@/shared/ui/title/title";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -16,7 +18,8 @@ export default async function HomePage({
   const session = await auth();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="home-page">
+      {session?.user?.id && <Watching userId={session.user.id} locale={locale} />}
       <Title tag="h1" size="34" className="tracking-tight">{t("headline")}</Title>
       <Text className="max-w-xl" color="secondary">{t("lead")}</Text>
       <div className="flex flex-wrap gap-3">

@@ -1,0 +1,90 @@
+@use "mixins" as *;
+
+.list-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  button, &__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid #ffffff50;
+    background: #10233bba;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+    transition: background .2s, transform .2s;
+    cursor: pointer;
+
+    &[aria-pressed="true"], &[data-active="true"] { background: #a0f1d2; color: #09382e; border-color: transparent; }
+    &:disabled { cursor: progress; opacity: .7; }
+    &:focus-visible { outline: 3px solid #67ccff; outline-offset: 2px; }
+    @include hover {
+      background: white;
+      color: #122a42;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__more {
+    position: relative;
+    max-width: 100%;
+    text-align: center;
+    select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    &:focus-within { outline: 3px solid #67ccff; outline-offset: 2px; }
+  }
+  svg { width: 18px; height: 18px; flex: none; }
+  [role="alert"] { flex-basis: 100%; font-size: 13px; }
+  &.is-compact {
+    position: relative;
+    z-index: 2;
+    gap: 5px;
+    button, .list-actions__more {
+      flex: 1;
+      min-height: 40px;
+      padding: 0;
+      border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      background: var(--nav);
+      color: var(--foreground);
+      border-radius: 12px;
+      &[aria-pressed="true"], &[data-active="true"] { background: #a0f1d2; color: #09382e; }
+    }
+    button span { display: none; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .title-card .list-actions.is-compact {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    flex-direction: column;
+    align-items: flex-end;
+    pointer-events: none;
+
+    button, .list-actions__more {
+      flex: none;
+      width: 38px;
+      min-height: 38px;
+      pointer-events: auto;
+      background: #091828cb;
+      color: white;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity .18s, transform .18s, background .18s;
+      &[aria-pressed="true"], &[data-active="true"] { background: #a0f1d2; color: #09382e; opacity: 1; transform: none; }
+      &:hover { background: white; color: #092640; }
+    }
+    [role="alert"] { padding: 6px; background: #30141e; color: white; }
+  }
+  .title-card:is(:hover, :focus-within) .list-actions.is-compact :is(button, .list-actions__more) { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .list-actions button { transition: none !important; }
+}
