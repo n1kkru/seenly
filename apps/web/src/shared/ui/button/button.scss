@@ -1,0 +1,51 @@
+@use "variables" as *;
+
+.button {
+  cursor: pointer;
+  transition: $transition;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  &:not(.button_variant_custom) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  &_variant_primary {
+    color: var(--background);
+    background: var(--foreground);
+  }
+  &_variant_outline {
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  }
+  &_variant_text {
+    color: var(--accent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &_variant_primary:not(:disabled):hover {
+      background: var(--bg-accent-hover);
+      color: white;
+    }
+    &_variant_outline:hover,
+    &_variant_text:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -19,11 +19,13 @@ const items = [
   { href: '/me', key: 'profile' as const },
 ]
 
-export function Navigation({ variant }: { variant: 'sidebar' | 'bottom' }) {
+export function Navigation({ variant, signedIn }: { signedIn: boolean; variant: 'sidebar' | 'bottom' }) {
   const t = useTranslations('nav')
   const pathname = usePathname()
   const sidebar = variant === 'sidebar'
-  const links = items.map(({ href, key }) => {
+  const links = items.map(({ href: path, key }) => {
+    const guest = key === 'profile' && !signedIn
+    const href = guest ? '/login' : path
     const active = pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
     return (
       <Link
@@ -36,7 +38,7 @@ export function Navigation({ variant }: { variant: 'sidebar' | 'bottom' }) {
           size={sidebar ? '20' : '14'}
           tag='span'
         >
-          {t(key)}
+          {t(guest ? 'login' : key)}
         </Text>
         <svg
           aria-hidden='true'
@@ -59,7 +61,7 @@ export function Navigation({ variant }: { variant: 'sidebar' | 'bottom' }) {
   if (sidebar) {
     return (
       <aside className='navigation_sidebar'>
-        <Title>Seenly</Title>
+        <Title tag="span" size="60">Seenly</Title>
         <nav className='mt-4 flex flex-col gap-1'>{links}</nav>
       </aside>
     )

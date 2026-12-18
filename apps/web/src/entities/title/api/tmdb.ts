@@ -6,7 +6,7 @@ export type Title = {
   id: number; media_type?: string; title?: string; original_title?: string; name?: string; original_name?: string;
   poster_path?: string | null; backdrop_path?: string | null; release_date?: string; first_air_date?: string; overview?: string;
   vote_average?: number; vote_count?: number; genres?: {name:string}[]; credits?: {cast:{name:string}[]};
-  videos?: {results:{type:string; site:string; key:string}[]}; seasons?: {season_number:number; episode_count?:number; name:string}[];
+  videos?: {results:{type:string; site:string; key:string}[]}; seasons?: {season_number:number; episode_count?:number; name:string; air_date?:string | null}[];
 };
 export type Episode = {episode_number:number; still_path?:string | null; name:string; air_date:string | null};
 export const displayName = (item: Title) => item.title || item.name || item.original_title || item.original_name || "—";

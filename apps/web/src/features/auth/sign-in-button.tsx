@@ -1,21 +1,29 @@
-import { signIn, yandexConfigured } from "./server";
-import { Button } from "@/shared/ui/button";
-import { Text } from "@/shared/ui/text/text";
+import { Button } from '@/shared/ui/button/button'
+import { Text } from '@/shared/ui/text/text'
+
+import { signIn, yandexConfigured } from './server'
 
 export function SignInButton({ label, locale }: { label: string; locale: string }) {
   return (
     <form
       action={async () => {
-        "use server";
-        await signIn("yandex", { redirectTo: locale === "en" ? "/en/me" : "/me" });
+        'use server'
+        await signIn('yandex', { redirectTo: locale === 'en' ? '/en/me' : '/me' })
       }}
     >
       <Button
-        type="submit"
+        type='submit'
+        variant='outline'
         disabled={!yandexConfigured}
       >
-        <Text tag="span">{label}</Text>
+        <span
+          aria-hidden='true'
+          className='password-auth__yandex'
+        >
+          Я
+        </span>
+        <Text tag='span'>{label}</Text>
       </Button>
     </form>
-  );
+  )
 }

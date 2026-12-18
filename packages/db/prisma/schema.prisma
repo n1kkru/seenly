@@ -63,9 +63,16 @@ model User {
   updatedAt     DateTime  @updatedAt
 
   accounts      Account[]
+  password      PasswordCredential?
   sessions      Session[]
   library       UserTitle[]
   episodeWatches EpisodeWatch[]
+}
+
+model PasswordCredential {
+  userId String @id
+  hash   String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Account {

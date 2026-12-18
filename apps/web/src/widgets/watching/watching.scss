@@ -1,21 +1,9 @@
+@use "variables" as *;
+
 .watching {
   min-width: 0;
   header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-  h2 { margin-right: auto; font-size: 26px; font-weight: 700; }
-  button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    cursor: pointer;
-    background: var(--nav);
-    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-    font-size: 26px;
-    line-height: 1;
-    &:disabled { opacity: .55; cursor: progress; }
-    &:hover { outline: 2px solid currentColor; }
-  }
+  h2 { margin-right: auto; }
   &__rail {
     display: flex;
     gap: 16px;
@@ -25,8 +13,8 @@
     @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
   }
   &__slide {
-    flex: 0 0 min(82%, 460px);
-    &:only-child { flex-basis: min(100%, 620px); }
+    flex: 0 0 calc((100% - 16px) / 2);
+    &:only-child { flex-basis: 100%; }
     min-width: 0;
     min-height: 230px;
     position: relative;
@@ -53,15 +41,37 @@
       overflow-wrap: anywhere;
       &:focus-visible { outline: 3px solid #a0f1d2; outline-offset: -4px; }
     }
-    h3 { font-size: 22px; font-weight: 700; line-height: 1.15; }
     small { margin: 10px 0 3px; color: #a0f1d2; font-weight: 600; }
     p, time { font-size: 14px; }
-    button { position: absolute; bottom: 20px; right: 18px; background: #a0f1d2; color: #09382e; }
-    svg { width: 24px; }
+    .watching__mark {
+      position: absolute;
+      bottom: 20px;
+      right: 18px;
+      background: #80808080;
+      color: #f0f0f0;
+      &:disabled { cursor: progress; }
+      &:not(:disabled):is(:hover, :focus-visible) { background: #a0f1d2; color: #09382e; }
+    }
     [role="alert"] { position: absolute; top: 8px; left: 8px; padding: 6px; background: #592332; }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      img { transition: transform .3s; }
+      img { transition: transform $transition; }
       &:hover img { transform: scale(1.045); }
     }
+    @media (width < 600px) {
+      a { padding: 36px 12px 72px; }
+      .watching__mark { bottom: 14px; right: 12px; }
+    }
+  }
+  &__new {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #a0f1d2;
+    color: #09382e;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
   }
 }

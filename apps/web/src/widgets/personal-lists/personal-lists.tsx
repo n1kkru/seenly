@@ -2,7 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@seenly/db";
 import { currentStatus, TV_STATUSES, overallFromSeasonRatings } from "@seenly/shared";
 import { Link } from "@/shared/i18n/navigation";
-import { TitleGrid, type Card } from "@/widgets/title-grid/title-grid";
+import type { Card } from "@/widgets/cards/card-item/card-item";
+import { TitleGrid } from "@/widgets/title-grid/title-grid";
 import "./personal-lists.scss";
 
 export async function PersonalLists({ userId, path, list }: {
@@ -16,7 +17,6 @@ export async function PersonalLists({ userId, path, list }: {
     orderBy: { statusChangedAt: "desc" },
     select: { status: true, rating: true, ratingManual: true,
       seasonRatings: { select: { rating: true } }, title: { select: {
-      _count: { select: { episodeWatches: { where: { userId, skipped: false } } } },
       tmdbId: true, type: true, originalTitle: true, titleRu: true, titleEn: true,
       year: true, posterPath: true, tmdbVoteAverage: true,
     } } },
@@ -32,7 +32,6 @@ export async function PersonalLists({ userId, path, list }: {
       name: (locale === "ru" && title.titleRu) || title.titleEn || title.originalTitle,
       year: title.year, poster: title.posterPath, score: title.tmdbVoteAverage,
       rating: overallFromSeasonRatings(seasonRatings.map(item => item.rating), ratingManual ? rating : null),
-      watched: title._count.episodeWatches,
     });
   }
   return (

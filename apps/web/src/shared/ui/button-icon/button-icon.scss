@@ -1,0 +1,21 @@
+.button-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--nav);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    background-color: var(--accent);
+  }
+}

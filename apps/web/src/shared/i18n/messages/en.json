@@ -4,6 +4,7 @@
     "description": "A tracker for movies and series you have watched"
   },
   "nav": {
+    "login": "Sign in",
     "home": "Home",
     "search": "Search",
     "library": "Library",
@@ -36,13 +37,16 @@
     "status": "Watch status",
     "more": "More",
     "rating": "My rating",
+    "saving": "Saving changes…",
+    "rateSeries": "Rate this series",
+    "finishSeason": "Watch every episode to rate this season.",
     "seasonRating": "Season rating",
     "average": "from seasons · {score}/10",
     "resetAverage": "Use season average",
     "clearRating": "Clear rating",
     "progress": "Watched {seen} of {total}",
     "watchedCount": "Episodes watched · {count}",
-    "next": "Mark episode {number} watched",
+    "markSeason": "Mark season as watched",
     "seen": "Watched",
     "seasonProgress": "Season progress",
     "noDate": "Air date unknown",
@@ -84,13 +88,27 @@
     "trailer": "Watch trailer",
     "preview": "Preview catalogue · 2 titles"
   },
+  "passwordAuth": {
+    "title": "Sign in",
+    "registration": "Registration",
+    "username": "Username",
+    "password": "Password",
+    "rules": "Use 3–32 Latin letters, digits, hyphens or underscores for your username and 12–128 characters for your password.",
+    "login": "Sign in",
+    "register": "Register",
+    "create": "Register",
+    "back": "I already have an account",
+    "taken": "This username is taken. Choose another.",
+    "invalid": "Incorrect username or password.",
+    "limit": "Too many attempts. Try again in a minute.",
+    "error": "Something went wrong. Check your connection to the local server."
+  },
   "account": {
     "signOut": "Sign out",
     "myAccount": "My profile",
     "error": "Sign-in could not be completed. Please try again.",
-    "entry": "Sign in or register",
-    "firstVisit": "Continue with Yandex ID. Seenly creates your account on your first visit and opens your profile when you return.",
+    "entry": "Sign in",
     "unavailable": "Yandex sign-in is temporarily unavailable.",
-    "continue": "Continue with Yandex ID"
+    "continue": "Sign in with Yandex"
   }
 }

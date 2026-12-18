@@ -27,7 +27,7 @@ export default async function TitlePage({params,searchParams}:{
   if(!title) notFound();
   const { signedIn, entry } = await loadTracker(type, title.id);
   const target = { kind: type, id: title.id } as const;
-  const tracking = entry?.status === "WATCHED" || entry?.status === "WATCHING";
+  const tracking = entry?.status === "WATCHED" || entry?.status === "WATCHING" || entry?.status === "DROPPED";
   const average = overallFromSeasonRatings(entry?.seasonRatings.map(row => row.rating) ?? []);
   const watches = entry?.title.episodeWatches ?? [];
   const seasons=title.seasons ?? [];
@@ -46,15 +46,15 @@ export default async function TitlePage({params,searchParams}:{
     {back}
     {isPreview() && <Text size="14" color="secondary">{t("preview")}</Text>}
     <div className="title-layout">
-      {title.backdrop_path && <Image className="title-layout__scene" fill unoptimized alt=""
+      {title.backdrop_path && <Image className="title-layout__scene" fill unoptimized loading="eager" alt=""
         src={"https://image.tmdb.org/t/p/w1280" + title.backdrop_path} />}
       <CataloguePoster path={title.poster_path}/>
       <div className="title-layout__summary">
         <Text size="14">{[t(type),year(title),...(title.genres??[]).map(x=>x.name)].filter(Boolean).join(" · ")}</Text>
-        <Title tag="h1" size="40" color="white">{displayName(title)}</Title>
+        <Title tag="h1" color="white">{displayName(title)}</Title>
         <Text size="14"><b>★ {title.vote_count && title.vote_average!=null ? title.vote_average.toFixed(1)+" / 10" : t("unknown")}</b> · TMDB</Text>
         <StatusButtons id={title.id} kind={type} signedIn={signedIn} status={entry?.status ?? null} />
-        {signedIn && <Rating target={target} score={entry?.ratingManual ? entry.rating : null} automatic={average} />}
+        {signedIn && <Rating target={target} watched={entry?.status === "WATCHED"} score={entry?.ratingManual ? entry.rating : null} automatic={average} />}
       </div>
     </div>
     <div className="title-layout__details">
@@ -63,7 +63,7 @@ export default async function TitlePage({params,searchParams}:{
         {trailer && <a className="trailer" href={"https://www.youtube.com/watch?v="+trailer.key}><Text tag="span">{t("trailer")} ↗</Text></a>}
     </div>
     {type==="tv" && <section>
-      <Title tag="h2" size="24">{t("episodes")}</Title>
+      <Title tag="h2">{t("episodes")}</Title>
       <nav className="season-tabs" aria-label={t("episodes")}>{seasons.map(s=><Link key={s.season_number}
         aria-current={s.season_number===selected?.season_number?"page":undefined}
         href={{pathname:path,query:{season:s.season_number}}} scroll={false}>
@@ -71,13 +71,10 @@ export default async function TitlePage({params,searchParams}:{
         {watches.some(w => w.seasonNumber === s.season_number) &&
           <small> · ✓ {watches.filter(w => w.seasonNumber === s.season_number).length}</small>}
       </Link>)}</nav>
-      {signedIn && selected && episodes.length > 0 && (
-        <Rating target={target} season={selected.season_number}
-          score={entry?.seasonRatings.find(row => row.seasonNumber === selected.season_number)?.rating ?? null} />
-      )}
       {seasonFailed ? <Text role="alert">{t("error")}</Text> : !episodes.length ? <Text>{t("empty")}</Text> :
         selected && <EpisodeList key={selected.season_number} target={target} tracking={tracking}
           season={selected.season_number} episodes={episodes} today={new Date().toISOString().slice(0, 10)}
+          score={entry?.seasonRatings.find(row => row.seasonNumber === selected.season_number)?.rating ?? null}
           watches={watches.filter(row => row.seasonNumber === selected.season_number)} />}
     </section>}
     <footer><a href={"https://www.themoviedb.org/"+type+"/"+id}><Text tag="span">{t("source")} ↗</Text></a><Text tag="small">This product uses the TMDB API but is not endorsed or certified by TMDB.</Text></footer>

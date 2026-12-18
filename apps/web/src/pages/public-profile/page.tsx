@@ -8,7 +8,7 @@ export default async function PublicProfilePage({
   const { username } = await params;
   return (
     <div className="flex flex-col gap-2">
-      <Title tag="h1" size="28">@{username}</Title>
+      <Title tag="h1">@{username}</Title>
       <Text size="14" color="secondary">Public library shell. Ratings visible, Want list hidden.</Text>
     </div>
   );

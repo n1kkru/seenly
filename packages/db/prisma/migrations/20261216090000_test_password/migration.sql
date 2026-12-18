@@ -1,0 +1,4 @@
+CREATE TABLE "PasswordCredential" (
+  "userId" TEXT PRIMARY KEY REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+  "hash" TEXT NOT NULL
+);

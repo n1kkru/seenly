@@ -1,5 +1,9 @@
+@use "variables" as *;
+
 .title {
-  transition: color 0.4s cubic-bezier(0.35, 1, 0.67, 1);
+  overflow-wrap: anywhere;
+  letter-spacing: -0.02em;
+  transition: color $transition;
 
   &_size {
     &_120 {

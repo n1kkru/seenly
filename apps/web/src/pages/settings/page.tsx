@@ -15,7 +15,7 @@ export default async function SettingsPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <Title tag="h1" size="28">{t("title")}</Title>
+      <Title tag="h1">{t("title")}</Title>
       <ThemeToggle label={t("theme")} />
       <div className="flex gap-3 text-sm">
         <Text tag="span">{t("language")}</Text>

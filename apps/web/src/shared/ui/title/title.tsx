@@ -15,7 +15,7 @@ interface TitleProps {
 
 export function Title({
   tag: Tag = "h2",
-  size = "60",
+  size = Tag === "h1" ? "34" : Tag === "h2" ? "24" : "20",
   color = "primary",
   center,
   uppercase,

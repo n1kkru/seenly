@@ -26,6 +26,6 @@ export function samples(locale: string) {
       first_air_date: "2010-07-25", poster_path: "/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
       overview: ru ? "В современном Лондоне Шерлок Холмс и доктор Ватсон расследуют дела, в которых полиции нужна помощь сыщика." : "In modern London, Sherlock Holmes and John Watson investigate cases that leave the police looking for help.",
       genres: [{name:ru ? "Детектив" : "Mystery"}], credits:{cast:[{name:"Benedict Cumberbatch"},{name:"Martin Freeman"}]},
-      seasons: episodeNames.map((_, i) => ({season_number:i+1,name:(ru?"Сезон ":"Season ")+(i+1)})) },
+      seasons: episodeNames.map((_, i) => ({season_number:i+1,name:(ru?"Сезон ":"Season ")+(i+1),air_date:dates[i][0]})) },
   ];
 }

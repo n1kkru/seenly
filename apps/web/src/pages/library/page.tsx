@@ -1,31 +1,45 @@
-import { Text } from "@/shared/ui/text/text";
-import { Title } from "@/shared/ui/title/title";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { auth } from "@/features/auth/server";
-import { Link } from "@/shared/i18n/navigation";
-import { PersonalLists } from "@/widgets/personal-lists/personal-lists";
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+
+import { auth } from '@/features/auth/server'
+import { Link } from '@/shared/i18n/navigation'
+import { Text } from '@/shared/ui/text/text'
+import { Title } from '@/shared/ui/title/title'
+import { PersonalLists } from '@/widgets/personal-lists/personal-lists'
 
 export default async function LibraryPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ list?: string | string[] }>;
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ list?: string | string[] }>
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations("library");
-  const account = await getTranslations("account");
-  const session = await auth();
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations('library')
+  const account = await getTranslations('account')
+  const session = await auth()
 
   return (
-    <div className="grid gap-4 px-4">
-      <Title tag="h1" size="28">{t("title")}</Title>
-      {!session?.user && <>
-        <Text color="secondary">{t("needAuth")}</Text>
-        <Link href="/login" className="text-accent underline"><Text tag="span">{account("entry")}</Text></Link>
-      </>}
-      {session?.user && <PersonalLists userId={session.user.id} path="/library" list={(await searchParams).list} />}
+    <div className='grid gap-4'>
+      <Title tag='h1'>{t('title')}</Title>
+      {!session?.user && (
+        <>
+          <Text color='secondary'>{t('needAuth')}</Text>
+          <Link
+            href='/login'
+            className='text-accent underline'
+          >
+            <Text tag='span'>{account('entry')}</Text>
+          </Link>
+        </>
+      )}
+      {session?.user && (
+        <PersonalLists
+          userId={session.user.id}
+          path='/library'
+          list={(await searchParams).list}
+        />
+      )}
     </div>
-  );
+  )
 }

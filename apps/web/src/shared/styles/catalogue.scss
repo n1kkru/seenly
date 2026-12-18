@@ -1,7 +1,19 @@
-.catalogue { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; padding: 0 clamp(16px, 3vw, 36px) 36px; }
-.catalogue a { color: var(--accent); }
-.catalogue :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.catalogue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  min-width: 0;
+}
+.catalogue a {
+  color: var(--accent);
+}
+.catalogue :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 
 @media (width <= 600px) {
-  .catalogue { padding-bottom: env(safe-area-inset-bottom); }
+  .catalogue {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }

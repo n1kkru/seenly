@@ -6,9 +6,20 @@ import { prisma } from "@seenly/db";
 const yandexId = process.env.AUTH_YANDEX_ID;
 const yandexSecret = process.env.AUTH_YANDEX_SECRET;
 export const yandexConfigured = Boolean(yandexId && yandexSecret);
+export const testPasswordEnabled = process.env.NODE_ENV === "development"
+  && process.env.TEST_PASSWORD_AUTH === "true"
+  && process.env.AUTH_URL === "http://localhost:3000";
+export const testSessionPrefix = "local-test-";
+const adapter = PrismaAdapter(prisma);
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: PrismaAdapter(prisma),
+  adapter: {
+    ...adapter,
+    async getSessionAndUser(token) {
+      if (!testPasswordEnabled && token.startsWith(testSessionPrefix)) return null;
+      return adapter.getSessionAndUser!(token);
+    },
+  },
   providers: [
     ...(yandexId && yandexSecret
       ? [

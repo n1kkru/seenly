@@ -1,105 +1,191 @@
-"use client";
+'use client'
 
-import { useState, useTransition } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "@/shared/i18n/navigation";
-import type { Episode } from "@/entities/title/api/tmdb";
-import { updateTracker, type Target } from "./actions";
-import "./tracker.scss";
+import { useLocale, useTranslations } from 'next-intl'
 
-export function useTrackerChange(target: Omit<Target, "locale">) {
-  const locale = useLocale();
-  const [pending, start] = useTransition();
-  const [failed, setFailed] = useState(false);
-  const router = useRouter();
+import { useState, useTransition } from 'react'
+
+import type { Episode } from '@/entities/title/api/tmdb'
+import { useRouter } from '@/shared/i18n/navigation'
+import { Button } from '@/shared/ui/button/button'
+
+import { type Target, updateTracker } from './actions'
+
+import './tracker.scss'
+
+export function useTrackerChange(target: Omit<Target, 'locale'>, ratingPath?: string) {
+  const locale = useLocale()
+  const [pending, start] = useTransition()
+  const [failed, setFailed] = useState(false)
+  const router = useRouter()
   function save(change: Parameters<typeof updateTracker>[1]) {
-    setFailed(false);
+    setFailed(false)
     start(async () => {
       try {
-        const result = await updateTracker({ ...target, locale }, change);
-        if (result === "login") router.push("/login");
-        setFailed(result === "error");
+        const result = await updateTracker({ ...target, locale }, change)
+        if (result === 'login') router.push('/login')
+        if (result === 'rate') {
+          if (ratingPath) router.push(ratingPath)
+          else document.getElementById('overall-rating')?.focus()
+        }
+        setFailed(result === 'error')
       } catch {
-        setFailed(true);
+        setFailed(true)
       }
-    });
+    })
   }
-  return { pending, failed, save };
+  return { pending, failed, save }
 }
 
-export function Rating({ target, score, season, automatic }: {
-  target: Omit<Target, "locale">; score: number | null; season?: number; automatic?: number | null;
+export function Rating({
+  target,
+  score,
+  season,
+  automatic,
+  watched,
+}: {
+  target: Omit<Target, 'locale'>
+  score: number | null
+  season?: number
+  automatic?: number | null
+  watched?: boolean
 }) {
-  const t = useTranslations("lists");
-  const { pending, failed, save } = useTrackerChange(target);
-  const label = season === undefined ? t("rating") : t("seasonRating");
+  const t = useTranslations('lists')
+  const { pending, failed, save } = useTrackerChange(target)
+  const prompt = watched && !score && target.kind === 'tv'
+  const label = season !== undefined ? t('seasonRating') : prompt ? t('rateSeries') : t('rating')
   return (
-    <fieldset className="rating-picker" disabled={pending}>
-      <legend>{label} {score ? score + "/10" : automatic ? t("average", { score: automatic }) : ""}</legend>
+    <fieldset
+      className='rating-picker'
+      disabled={pending}
+      id={season === undefined ? 'overall-rating' : undefined}
+      tabIndex={season === undefined ? -1 : undefined}
+    >
+      <legend aria-live='polite'>
+        {label} {score ? score + '/10' : automatic ? t('average', { score: automatic }) : ''}
+      </legend>
       <div>
         {Array.from({ length: 10 }, (_, index) => index + 1).map(value => (
-          <button key={value} aria-pressed={score === value}
-            onClick={() => save({ action: "rating", score: value, season })}>{value}</button>
+          <Button
+            variant='custom'
+            key={value}
+            aria-pressed={score === value}
+            onClick={() => save({ action: 'rating', score: value, season })}
+          >
+            {value}
+          </Button>
         ))}
       </div>
-      {score && <button className="rating-picker__reset" onClick={() => save({ action: "rating", score: null, season })}>
-        {automatic ? t("resetAverage") : t("clearRating")}
-      </button>}
-      {failed && <p role="alert">{t("error")}</p>}
+      {score && (
+        <Button
+          variant='custom'
+          className='rating-picker__reset'
+          onClick={() => save({ action: 'rating', score: null, season })}
+        >
+          {automatic ? t('resetAverage') : t('clearRating')}
+        </Button>
+      )}
+      {failed && <p role='alert'>{t('error')}</p>}
     </fieldset>
-  );
+  )
 }
 
-type Watch = { episodeNumber: number };
+type Watch = { episodeNumber: number }
 
-export function EpisodeList({ target, tracking, season, episodes, watches, today }: {
-  target: Omit<Target, "locale">; tracking: boolean; season: number; episodes: Episode[]; watches: Watch[]; today: string;
+export function EpisodeList({
+  target,
+  tracking,
+  season,
+  episodes,
+  watches,
+  today,
+  score,
+}: {
+  target: Omit<Target, 'locale'>
+  tracking: boolean
+  season: number
+  episodes: Episode[]
+  watches: Watch[]
+  today: string
+  score: number | null
 }) {
-  const t = useTranslations("lists");
-  const c = useTranslations("catalogue");
-  const locale = useLocale();
-  const { pending, failed, save } = useTrackerChange(target);
-  const states = new Set(watches.map(w => w.episodeNumber));
-  const seen = episodes.filter(e => states.has(e.episode_number)).length;
-  const next = episodes.find(e => !states.has(e.episode_number) && (!e.air_date || e.air_date <= today));
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+  const t = useTranslations('lists')
+  const c = useTranslations('catalogue')
+  const locale = useLocale()
+  const { pending, failed, save } = useTrackerChange(target)
+  const states = new Set(watches.map(w => w.episodeNumber))
+  const seen = episodes.filter(e => states.has(e.episode_number)).length
+  const released = !episodes.some(e => e.air_date && e.air_date > today)
+  const complete = released && episodes.length > 0 && seen === episodes.length
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
   return (
-    <div className="episode-tracker">
-      {(tracking || watches.length > 0) && <>
-        <div className="episode-tracker__summary">
-          <strong>{t("progress", { seen, total: episodes.length })}</strong>
-          {tracking && next && <button disabled={pending}
-            onClick={() => save({ action: "episode", season, episode: next.episode_number, state: "seen" })}>
-            {t("next", { number: next.episode_number })}
-          </button>}
-        </div>
-        <progress value={seen} max={episodes.length} aria-label={t("seasonProgress")} />
-      </>}
-      {failed && <p role="alert">{t("error")}</p>}
-      <ol className="episodes">
+    <div className='episode-tracker'>
+      {(tracking || watches.length > 0) && (
+        <>
+          <div className='episode-tracker__summary'>
+            <strong>{t('progress', { seen, total: episodes.length })}</strong>
+            {tracking && released && !complete && (
+              <Button
+                variant='custom'
+                disabled={pending}
+                onClick={() => save({ action: 'season', season })}
+              >
+                {t('markSeason')}
+              </Button>
+            )}
+          </div>
+          <progress
+            value={seen}
+            max={episodes.length}
+            aria-label={t('seasonProgress')}
+          />
+        </>
+      )}
+      {failed && <p role='alert'>{t('error')}</p>}
+      {tracking && !complete && <p className='episode-tracker__hint'>{t('finishSeason')}</p>}
+      {complete && (
+        <Rating
+          target={target}
+          season={season}
+          score={score}
+        />
+      )}
+      <ol className='episodes'>
         {episodes.map(({ episode_number: number, name, air_date: airDate }) => {
-          const state = states.has(number) ? "seen" : undefined;
-          const future = airDate && airDate > today;
+          const state = states.has(number) ? 'seen' : undefined
+          const future = airDate && airDate > today
           return (
-            <li key={number} data-state={state}>
+            <li
+              key={number}
+              data-state={state}
+            >
               <div>
-                <small>{c("episode")} {number} · {airDate
-                  ? <time dateTime={airDate}>{date.format(new Date(airDate))}</time>
-                  : t("noDate")}</small>
+                <small>
+                  {c('episode')} {number} ·{' '}
+                  {airDate ? <time dateTime={airDate}>{date.format(new Date(airDate))}</time> : t('noDate')}
+                </small>
                 <strong>{name}</strong>
               </div>
               {tracking && !future ? (
-                <div role="group" aria-label={c("episode") + " " + number}>
-                  <button disabled={pending} aria-pressed={Boolean(state)}
-                    onClick={() => save({ action: "episode", season, episode: number, state: state ? null : "seen" })}>
-                    {t("seen")}
-                  </button>
+                <div
+                  role='group'
+                  aria-label={c('episode') + ' ' + number}
+                >
+                  <Button
+                    variant='custom'
+                    disabled={pending}
+                    aria-pressed={Boolean(state)}
+                    onClick={() => save({ action: 'episode', season, episode: number, state: state ? null : 'seen' })}
+                  >
+                    {t('seen')}
+                  </Button>
                 </div>
-              ) : <small>{future ? t("upcoming") : state ? t(state) : ""}</small>}
+              ) : (
+                <small>{future ? t('upcoming') : state ? t(state) : ''}</small>
+              )}
             </li>
-          );
+          )
         })}
       </ol>
     </div>
-  );
+  )
 }
