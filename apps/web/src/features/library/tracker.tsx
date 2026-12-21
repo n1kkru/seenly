@@ -150,7 +150,7 @@ export function EpisodeList({
         />
       )}
       <ol className='episodes'>
-        {episodes.map(({ episode_number: number, name, air_date: airDate }) => {
+        {episodes.map(({ episode_number: number, name, air_date: airDate, runtime }) => {
           const state = states.has(number) ? 'seen' : undefined
           const future = airDate && airDate > today
           return (
@@ -162,6 +162,7 @@ export function EpisodeList({
                 <small>
                   {c('episode')} {number} ·{' '}
                   {airDate ? <time dateTime={airDate}>{date.format(new Date(airDate))}</time> : t('noDate')}
+                  {runtime && runtime > 0 ? ' · ' + c('minutes', { value: runtime }) : null}
                 </small>
                 <strong>{name}</strong>
               </div>

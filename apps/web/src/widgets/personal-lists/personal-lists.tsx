@@ -6,8 +6,8 @@ import type { Card } from "@/widgets/cards/card-item/card-item";
 import { TitleGrid } from "@/widgets/title-grid/title-grid";
 import "./personal-lists.scss";
 
-export async function PersonalLists({ userId, path, list }: {
-  userId: string; path: "/me" | "/library"; list?: string | string[];
+export async function PersonalLists({ userId, list }: {
+  userId: string; list?: string | string[];
 }) {
   const locale = await getLocale();
   const t = await getTranslations("lists");
@@ -38,7 +38,7 @@ export async function PersonalLists({ userId, path, list }: {
     <section className="personal-lists">
       <nav aria-label={t("label")}>
         {TV_STATUSES.map(status => (
-          <Link key={status} href={status === "WATCHED" ? path : path + "?list=" + status.toLowerCase()}
+          <Link key={status} href={status === "WATCHED" ? "/library" : "/library?list=" + status.toLowerCase()}
             aria-current={current === status ? "page" : undefined}>
             {t(status)} <span>{counts[status]}</span>
           </Link>

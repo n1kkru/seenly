@@ -3,6 +3,7 @@
 
   min-height: calc(100vh - $top-spacing);
   margin-top: $top-spacing;
+  padding-bottom: $top-spacing;
 
   &__sidebar {
     display: none;

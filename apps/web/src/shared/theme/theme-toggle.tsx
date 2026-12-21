@@ -2,15 +2,15 @@
 
 import { Text } from "@/shared/ui/text/text";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
 
 export function ThemeToggle({ label }: { label: string }) {
+  const t = useTranslations("settings");
   const { theme, setTheme } = useTheme();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
 
   if (!ready) {
     return (
@@ -28,9 +28,9 @@ export function ThemeToggle({ label }: { label: string }) {
         value={theme}
         onChange={(event) => setTheme(event.target.value)}
       >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
+        <option value="system">{t("system")}</option>
+        <option value="light">{t("light")}</option>
+        <option value="dark">{t("dark")}</option>
       </select>
     </label>
   );

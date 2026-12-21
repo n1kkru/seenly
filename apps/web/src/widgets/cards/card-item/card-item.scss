@@ -54,6 +54,12 @@
     &:focus-visible::after { outline: 3px solid var(--accent); }
   }
   &__meta { font-size: 13px; color: var(--muted); }
+  @media (width >= 768px) and (hover: hover) and (pointer: fine) {
+    &:not(:hover):not(:focus-within) .card-status__trigger.card-status_variant_none:not([aria-expanded="true"]) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
   @include hover {
     .catalogue-poster { transform: scale(1.055); }
     .title-card__art { box-shadow: 0 12px 24px #001c3330; }

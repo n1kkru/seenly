@@ -3,12 +3,18 @@ import { samples, sampleEpisodes } from "./catalogue-samples";
 
 export type Kind = "movie" | "tv";
 export type Title = {
+  runtime?: number | null;
+  episode_run_time?: number[];
+  status?: string;
+  last_episode_to_air?: { air_date: string | null } | null;
+  last_air_date?: string | null;
+  production_countries?: { iso_3166_1: string; name: string }[];
   id: number; media_type?: string; title?: string; original_title?: string; name?: string; original_name?: string;
   poster_path?: string | null; backdrop_path?: string | null; release_date?: string; first_air_date?: string; overview?: string;
   vote_average?: number; vote_count?: number; genres?: {name:string}[]; credits?: {cast:{name:string}[]};
   videos?: {results:{type:string; site:string; key:string}[]}; seasons?: {season_number:number; episode_count?:number; name:string; air_date?:string | null}[];
 };
-export type Episode = {episode_number:number; still_path?:string | null; name:string; air_date:string | null};
+export type Episode = {episode_number:number; runtime?:number | null; still_path?:string | null; name:string; air_date:string | null};
 export const displayName = (item: Title) => item.title || item.name || item.original_title || item.original_name || "—";
 export const year = (item:Title) => (item.release_date || item.first_air_date || "").slice(0,4);
 export const isPreview = () => !process.env.TMDB_ACCESS_TOKEN?.trim();

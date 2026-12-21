@@ -69,7 +69,10 @@ export function CardStatus({ kind, id, name, status, rating, signedIn }: {
       <Button ref={trigger} variant="custom" className={`card-status__trigger card-status_variant_${status?.toLowerCase() ?? "none"}`}
         aria-label={`${label} · ${name}`} title={label} aria-expanded={open} aria-controls={open ? menuId : undefined}
         disabled={pending} onClick={() => setOpen(!open)}>
-        {visibleRating ? <span className="card-status__rating" aria-hidden="true">{visibleRating}</span> : <StatusIcon status={status} />}
+        <span className="card-status__value">
+          {visibleRating ? <span className="card-status__rating" aria-hidden="true">{visibleRating}</span> : <StatusIcon status={status} />}
+        </span>
+        <span className="card-status__more"><StatusIcon status={null} /></span>
       </Button>
       {open && (
         <div className="card-status__menu" id={menuId} role="group" aria-label={t("status")}>

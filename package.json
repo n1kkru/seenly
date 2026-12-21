@@ -3,12 +3,13 @@
   "private": true,
   "packageManager": "pnpm@11.23.0",
   "scripts": {
-    "dev": "turbo dev",
+    "dev": "pnpm db:start && pnpm --filter @seenly/db migrate:deploy && turbo dev",
     "build": "turbo build",
     "lint": "turbo lint",
     "lint:styles": "stylelint \"apps/web/src/**/*.{css,scss}\"",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
+    "db:start": "node scripts/start-postgres.mjs",
     "db:generate": "pnpm --filter @seenly/db generate",
     "db:migrate": "pnpm --filter @seenly/db migrate",
     "db:studio": "pnpm --filter @seenly/db studio"

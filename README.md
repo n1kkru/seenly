@@ -26,7 +26,7 @@ apps/
   web/                     веб-приложение Next.js и PWA
     app/                   маршруты App Router, favicon и обработчик Auth.js
     pages/                 служебный каталог Next.js с пояснением
-    middleware.ts          определение локали запроса
+    proxy.ts               определение локали запроса
     public/                публичные иконки и PWA-манифест
     src/
       app/                 сборка приложения, провайдеры и layout локали
@@ -58,12 +58,9 @@ packages/
 
 ## Локальный запуск
 
-1. Скопируйте `.env.example` → `.env` и `.env.local` в `apps/web` (ключи TMDB и Яндекс можно позже).
-2. `docker compose up -d postgres` (нужен Docker Desktop)
-3. `pnpm install`
-4. `pnpm db:generate`
-5. `pnpm --filter @seenly/db migrate:deploy` (или `pnpm db:migrate` при разработке)
-6. `pnpm dev`
+1. Скопируйте `.env.example` → `.env`, `apps/web/.env.example` → `apps/web/.env.local` и `packages/db/.env.example` → `packages/db/.env`. Укажите одинаковый локальный `DATABASE_URL` в приложении и пакете БД (ключи TMDB и Яндекс можно позже).
+2. `pnpm install` и `pnpm db:generate` (первоначальная настройка и после изменения схемы Prisma).
+3. Из корня проекта запустите `pnpm dev`. Команда запускает PostgreSQL (существующую локальную базу или Docker Compose), применяет миграции и запускает фронтенд и worker. Если локальной базы ещё нет, нужен Docker Desktop.
 
 Web: http://localhost:3000
 

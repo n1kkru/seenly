@@ -42,6 +42,23 @@ export default async function TitlePage({params,searchParams}:{
   const trailer=title.videos?.results.find(v=>v.type==="Trailer" && v.site==="YouTube" && /^[\w-]+$/.test(v.key));
   const cast=title.credits?.cast.slice(0,8).map(x=>x.name);
   const path="/title/"+type+"/"+id;
+  const status = type === "tv" ? title.status : undefined;
+  const statusLabel = new Map([
+    ["Returning Series", t("returning")], ["Ended", t("ended")], ["Canceled", t("canceled")],
+    ["Planned", t("planned")], ["In Production", t("production")], ["Pilot", t("pilot")],
+  ]).get(status ?? "");
+  const start = year(title);
+  const end = (title.last_episode_to_air?.air_date || title.last_air_date)?.slice(0, 4);
+  const years = (status === "Ended" || status === "Canceled") && start && end && end > start
+    ? `${start}–${end}` : start;
+  const regions = new Intl.DisplayNames(locale, { type: "region", style: "short", fallback: "none" });
+  const countries = title.production_countries?.map(({ iso_3166_1: code, name }) =>
+    /^[A-Z]{2}$/.test(code) ? regions.of(code) ?? name : name
+  ).join(", ");
+  const runtimes = title.episode_run_time?.filter(minutes => minutes > 0);
+  const duration = type === "movie"
+    ? title.runtime && title.runtime > 0 ? t("minutes", { value: title.runtime }) : null
+    : runtimes?.length ? t("perEpisode", { value: runtimes.join(" / ") }) : null;
   return <article className="catalogue title-catalogue">
     {back}
     {isPreview() && <Text size="14" color="secondary">{t("preview")}</Text>}
@@ -50,7 +67,7 @@ export default async function TitlePage({params,searchParams}:{
         src={"https://image.tmdb.org/t/p/w1280" + title.backdrop_path} />}
       <CataloguePoster path={title.poster_path}/>
       <div className="title-layout__summary">
-        <Text size="14">{[t(type),year(title),...(title.genres??[]).map(x=>x.name)].filter(Boolean).join(" · ")}</Text>
+        <Text size="14">{[t(type), years, statusLabel, duration, countries, ...(title.genres??[]).map(x=>x.name)].filter(Boolean).join(" · ")}</Text>
         <Title tag="h1" color="white">{displayName(title)}</Title>
         <Text size="14"><b>★ {title.vote_count && title.vote_average!=null ? title.vote_average.toFixed(1)+" / 10" : t("unknown")}</b> · TMDB</Text>
         <StatusButtons id={title.id} kind={type} signedIn={signedIn} status={entry?.status ?? null} />

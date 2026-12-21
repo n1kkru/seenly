@@ -40,10 +40,10 @@
   }
 
   &__trigger {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    border-radius: 12px;
+    border-radius: 10px;
     border: 1px solid #ffffff40;
     pointer-events: auto;
     transition: $transition;
@@ -52,8 +52,16 @@
     &:not(:disabled):is(:hover, [aria-expanded="true"]) { box-shadow: 0 0 0 2px var(--status-color); }
   }
 
-  svg { display: block; width: 23px; height: 23px; }
-  &__rating { font-size: 19px; line-height: 1; font-weight: 700; }
+  svg { display: block; width: 20px; height: 20px; }
+  &__value, &__more { display: grid; place-items: center; }
+  &__more { display: none; }
+  &__trigger:is(:focus-visible, [aria-expanded="true"]) &__value { display: none; }
+  &__trigger:is(:focus-visible, [aria-expanded="true"]) &__more { display: grid; }
+  @media (hover: hover) and (pointer: fine) {
+    &__trigger:hover &__value { display: none; }
+    &__trigger:hover &__more { display: grid; }
+  }
+  &__rating { font-size: 16px; line-height: 1; font-weight: 700; }
 
   &__menu {
     display: grid;

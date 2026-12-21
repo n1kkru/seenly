@@ -36,7 +36,6 @@ export default async function LibraryPage({
       {session?.user && (
         <PersonalLists
           userId={session.user.id}
-          path='/library'
           list={(await searchParams).list}
         />
       )}
