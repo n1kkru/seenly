@@ -1,0 +1,4 @@
+.home-trailers .slider__rail {
+  @container (width >= 540px) { --slides: 2; }
+  @container (width >= 920px) { --slides: 3; }
+}

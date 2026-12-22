@@ -66,6 +66,8 @@ model User {
   password      PasswordCredential?
   sessions      Session[]
   library       UserTitle[]
+  collections   Collection[] @relation("Author")
+  saved         Collection[] @relation("SavedCollections")
   episodeWatches EpisodeWatch[]
 }
 
@@ -133,10 +135,25 @@ model Title {
   updatedAt        DateTime         @updatedAt
 
   userTitles     UserTitle[]
+  collections    Collection[]
   episodeWatches EpisodeWatch[]
   seasonCache    SeasonCache[]
 
   @@unique([type, tmdbId])
+}
+
+model Collection {
+  id        String   @id @default(cuid())
+  ownerId   String
+  name      String   @db.VarChar(80)
+  published Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+  owner     User     @relation("Author", fields: [ownerId], references: [id], onDelete: Cascade)
+  savedBy   User[]   @relation("SavedCollections")
+  titles    Title[]
+
+  @@index([ownerId])
+  @@index([published, updatedAt])
 }
 
 /// TMDB season/episode metadata cache. User progress lives in EpisodeWatch.

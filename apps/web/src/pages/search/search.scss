@@ -1,5 +1,62 @@
-.catalogue-form, .examples { display: flex; gap: .6rem; align-items: center; }
-.examples { flex-wrap: wrap; }
-.catalogue-form input { min-width: 0; flex: 1; background: var(--nav); }
-.catalogue-form input, .catalogue-form button, .examples a { border: 1px solid var(--muted); border-radius: .75rem; padding: .65rem .85rem; }
-.catalogue-form button { background: var(--foreground); color: var(--background); }
+@use "variables" as *;
+
+.search-page, .search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.search-page {
+  @media (width < 768px) { padding-inline: 14px; }
+}
+
+.search-form {
+  gap: 14px;
+  &__row, &__filters, &__types { display: flex; align-items: center; gap: 10px; }
+  &__filters { flex-wrap: wrap; }
+  &__input, &__year {
+    min-width: 0;
+    height: 46px;
+    background: var(--nav);
+    border-radius: 14px;
+    padding: 0 14px;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  }
+  &__input { flex: 1; }
+  &__year { font-size: 14px; cursor: pointer; }
+  &__types { border-radius: 14px; padding: 3px; gap: 2px; background: var(--nav); }
+  &__type {
+    position: relative;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color $transition, background-color $transition;
+    &:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    &:has(:checked) { background: var(--bg-accent); color: white; }
+    &:has(:focus-visible) { outline: 2px solid var(--accent); }
+  }
+  @media (width < 440px) {
+    &__type, &__year { padding-inline: 9px; font-size: 13px; }
+    &__filters { justify-content: space-between; gap: 8px; }
+  }
+}
+
+.search-page__pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+  a {
+    display: grid;
+    place-items: center;
+    width: min(12vw, 44px);
+    height: 44px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: background-color $transition;
+    &:hover { background: var(--nav); }
+    &[aria-current] { background: var(--bg-accent); color: white; }
+  }
+}

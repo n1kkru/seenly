@@ -4,6 +4,7 @@ import { currentStatus, TV_STATUSES, overallFromSeasonRatings } from "@seenly/sh
 import { Link } from "@/shared/i18n/navigation";
 import type { Card } from "@/widgets/cards/card-item/card-item";
 import { TitleGrid } from "@/widgets/title-grid/title-grid";
+import { Collections } from "./collections";
 import "./personal-lists.scss";
 
 export async function PersonalLists({ userId, list }: {
@@ -11,6 +12,7 @@ export async function PersonalLists({ userId, list }: {
 }) {
   const locale = await getLocale();
   const t = await getTranslations("lists");
+  const collections = await getTranslations("collections");
   const current = TV_STATUSES.find(value => value.toLowerCase() === list) ?? "WATCHED";
   const rows = await prisma.userTitle.findMany({
     where: { userId, status: { not: null }, title: { tmdbId: { not: null } } },
@@ -39,12 +41,13 @@ export async function PersonalLists({ userId, list }: {
       <nav aria-label={t("label")}>
         {TV_STATUSES.map(status => (
           <Link key={status} href={status === "WATCHED" ? "/library" : "/library?list=" + status.toLowerCase()}
-            aria-current={current === status ? "page" : undefined}>
+            aria-current={list !== "collections" && current === status ? "page" : undefined}>
             {t(status)} <span>{counts[status]}</span>
           </Link>
         ))}
+        <Link href="/library?list=collections" aria-current={list === "collections" ? "page" : undefined}>{collections("heading")}</Link>
       </nav>
-      {items.length ? <TitleGrid items={items} signedIn /> : (
+      {list === "collections" ? <Collections userId={userId} library /> : items.length ? <TitleGrid items={items} signedIn /> : (
         <div className="personal-lists__empty">
           <p>{t("empty", { status: t(current) })}</p>
           <Link href="/search">{t("search")} →</Link>

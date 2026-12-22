@@ -18,7 +18,8 @@
     box-shadow: 0 5px 16px #001c3315;
     transition: box-shadow $transition;
     background: linear-gradient(135deg, #193955, #256667);
-    .catalogue-poster { transition: transform $transition; background: transparent; height: auto; }
+    .catalogue-poster { transition: transform $transition; height: auto; }
+    .catalogue-poster:not([data-loading]) { background: transparent; }
   }
   &__fallback {
     position: absolute;
@@ -47,6 +48,7 @@
   a.title-card__link {
     color: var(--foreground);
     font-weight: 650;
+    transition: color $transition;
     letter-spacing: -.025em;
     line-height: 1.24;
     overflow-wrap: anywhere;

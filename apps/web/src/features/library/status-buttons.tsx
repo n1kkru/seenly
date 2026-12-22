@@ -1,15 +1,15 @@
 'use client'
 
 import { MOVIE_STATUSES, TV_STATUSES, type UserTitleStatus } from '@seenly/shared'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 
-import { useState, useTransition } from 'react'
+import { useState } from 'react'
 
 import type { Kind } from '@/entities/title/api/tmdb'
 import { useRouter } from '@/shared/i18n/navigation'
 import { Button } from '@/shared/ui/button/button'
 
-import { updateTracker } from './actions'
+import { useTrackerChange } from './tracker'
 
 import './status-buttons.scss'
 
@@ -24,27 +24,15 @@ type Props = {
 
 export function StatusButtons({ id, kind, status, signedIn }: Props) {
   const t = useTranslations('lists')
-  const locale = useLocale()
   const router = useRouter()
-  const [pending, startTransition] = useTransition()
-  const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<Membership>(null)
+  const { pending, failed, save } = useTrackerChange({ kind, id })
   const options = kind === 'tv' ? TV_STATUSES : MOVIE_STATUSES
 
   function choose(value: Membership) {
     if (!signedIn) return router.push('/login')
-    setFailed(false)
-    startTransition(async () => {
-      try {
-        const result = await updateTracker(
-          { kind, id, locale },
-          { action: 'status', status: value === status ? null : value },
-        )
-        if (result === 'login') router.push('/login')
-        setFailed(result === 'error')
-      } catch {
-        setFailed(true)
-      }
-    })
+    setSelected(value)
+    save({ action: 'status', status: value === status ? null : value })
   }
 
   return (
@@ -63,6 +51,7 @@ export function StatusButtons({ id, kind, status, signedIn }: Props) {
             type='button'
             key={value}
             aria-pressed={active}
+            aria-busy={pending && selected === value}
             disabled={pending}
             aria-label={label}
             title={active ? t('remove') : label}
@@ -92,7 +81,6 @@ export function StatusButtons({ id, kind, status, signedIn }: Props) {
           </Button>
         )
       })}
-      {pending && <span role='status'>{t('saving')}</span>}
       {failed && <span role='alert'>{t('error')}</span>}
     </div>
   )

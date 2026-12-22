@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+import { CardSkeletons } from '@/widgets/cards/card-skeletons'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { auth } from '@/features/auth/server'
@@ -18,6 +20,7 @@ export default async function LibraryPage({
   const t = await getTranslations('library')
   const account = await getTranslations('account')
   const session = await auth()
+  const { list } = await searchParams
 
   return (
     <div className='grid gap-4'>
@@ -34,10 +37,9 @@ export default async function LibraryPage({
         </>
       )}
       {session?.user && (
-        <PersonalLists
-          userId={session.user.id}
-          list={(await searchParams).list}
-        />
+        <Suspense key={String(list)} fallback={<CardSkeletons variant={list === 'collections' ? 'collections' : 'grid'} />}>
+          <PersonalLists userId={session.user.id} list={list} />
+        </Suspense>
       )}
     </div>
   )

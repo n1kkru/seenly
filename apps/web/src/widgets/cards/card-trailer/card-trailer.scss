@@ -1,0 +1,35 @@
+@use "variables" as *;
+
+.card-trailer {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-weight: 600;
+  &__date { font-size: 14px; color: var(--muted); font-weight: 400; }
+  &__name { transition: color $transition; }
+  &__name:hover { color: var(--accent); }
+  &__preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: #193550;
+    overflow: hidden;
+    border-radius: 18px;
+    margin-bottom: 4px;
+    &:hover .card-trailer__play { background: var(--accent); }
+  }
+  &__image { object-fit: cover; }
+  &__play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-left: 3px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transition: background-color $transition;
+    background: #081522bd;
+    color: white;
+  }
+}

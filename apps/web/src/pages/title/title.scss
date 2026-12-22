@@ -1,5 +1,30 @@
-.season-tabs { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .8rem 0; }
-.season-tabs a, .trailer { border: 1px solid var(--muted); border-radius: .75rem; padding: .65rem .85rem; }
+@use "variables" as *;
+
+.season-tabs {
+  display: flex;
+  gap: 20px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 24px 8px 16px 0;
+  &__tab { position: relative; }
+  &__badge {
+    position: absolute;
+    top: -12px;
+    right: -9px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--background);
+    background: #a0f1d2;
+    color: #09382e;
+    font-weight: 700;
+    font-size: 13px;
+    &_rated { background: #ffda84; color: #281f0c; }
+  }
+}
+.season-tabs a, .trailer { transition: background-color $transition, color $transition; border: 1px solid var(--muted); border-radius: .75rem; padding: .65rem .85rem; }
 .season-tabs a[aria-current] { background: var(--foreground); color: var(--background); }
 .title-layout {
   position: relative;

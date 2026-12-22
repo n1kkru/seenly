@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 .personal-lists {
   nav {
     display: flex;
@@ -15,6 +17,7 @@
       color: var(--muted);
       font-weight: 600;
       border-bottom: 3px solid transparent;
+      transition: color $transition, border-color $transition;
       &[aria-current], &:hover { color: var(--foreground); border-color: var(--accent); }
     }
     span {

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/widgets/watching/activity.test.mjs",
+    "test": "node --experimental-strip-types --test src/widgets/watching/activity.test.mjs src/widgets/premieres/premiere.test.mjs src/features/search/filters.test.mjs src/features/library/season-badges.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

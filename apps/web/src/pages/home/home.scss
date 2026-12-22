@@ -1,6 +1,26 @@
 .home-page {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  > section > h2,
+  h1 {
+    margin-bottom: 14px;
+  }
+}
+
+.home-releases .slider__rail {
+  --slides: 2;
+  align-items: start;
+  @container (width >= 520px) {
+    --slides: 3;
+  }
+  @container (width >= 720px) {
+    --slides: 4;
+  }
+  @container (width >= 920px) {
+    --slides: 5;
+  }
+  @container (width >= 1120px) {
+    --slides: 6;
+  }
 }

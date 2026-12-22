@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 .rating-picker {
   min-width: 0;
   legend { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
@@ -7,7 +9,9 @@
     border-radius: 10px;
     background: color-mix(in srgb, currentColor 10%, transparent);
     &[aria-pressed="true"] { background: #ffda84; color: #281f0c; font-weight: 700; }
-    &:hover { outline: 1px solid currentColor; }
+    outline: 1px solid transparent;
+    transition: outline-color $transition, background-color $transition, color $transition;
+    &:hover { outline-color: currentColor; }
   }
   &__reset { text-decoration: underline; text-underline-offset: 3px; }
   @media (width < 640px), (768px <= width < 1000px) {
@@ -31,18 +35,46 @@
     cursor: pointer;
     &[aria-pressed="true"] { background: #a0f1d2; color: #09382e; }
     &:disabled { cursor: default; opacity: .7; }
-    &:enabled:hover { outline: 1px solid var(--accent); }
+    outline: 1px solid transparent;
+    transition: outline-color $transition, background-color $transition, color $transition;
+    &:enabled:hover { outline-color: var(--accent); }
   }
-  .episodes li {
+  &__toggle {
+    margin: 12px 0;
+    gap: 8px;
+    svg { transition: transform $transition; }
+    &[aria-expanded="true"] svg { transform: rotate(180deg); }
+  }
+}
+
+.episodes {
+  &__item {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 16px 0;
-    border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background: var(--nav);
+    transition: background-color $transition;
+    &_seen {
+      background: color-mix(in srgb, #168d72 11%, var(--background));
+      box-shadow: inset 3px 0 #168d72;
+    }
+    &_seen strong::before { content: "✓"; color: #168d72; margin-right: 8px; }
     > div:first-child { flex: 1 1 210px; overflow-wrap: anywhere; }
     small { color: var(--muted); }
     strong { display: block; }
+  }
+  &__action { display: grid; place-items: center; }
+  &__label, &__undo { grid-area: 1 / 1; transition: opacity $transition; }
+  &__undo { opacity: 0; }
+  &__action[aria-pressed="true"]:focus-visible &__label { opacity: 0; }
+  &__action[aria-pressed="true"]:focus-visible &__undo { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    &__action[aria-pressed="true"]:hover &__label { opacity: 0; }
+    &__action[aria-pressed="true"]:hover &__undo { opacity: 1; }
   }
 }

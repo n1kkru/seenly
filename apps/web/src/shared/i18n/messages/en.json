@@ -14,21 +14,34 @@
     "headline": "Track what you watch",
     "lead": "Title pages work without an account. Your tracker, episode progress, and Want list need Yandex ID.",
     "ctaSearch": "Search titles",
-    "ctaSignIn": "Sign in with Yandex"
+    "ctaSignIn": "Sign in with Yandex",
+    "premieres": "Upcoming episodes",
+    "releases": "New releases",
+    "trailers": "Upcoming movie trailers",
+    "progress": "{seen} of {total}",
+    "play": "Watch the trailer for {name}",
+    "noReleases": "New releases are unavailable.",
+    "noTrailers": "Trailers are unavailable."
   },
   "search": {
     "title": "Search",
     "placeholder": "Movie or series title",
     "results": "Search results",
-    "examples": "Try a title",
     "none": "No titles match your search.",
-    "submit": "Search"
+    "submit": "Search",
+    "popular": "Popular now",
+    "type": "Type",
+    "all": "All",
+    "movie": "Movies",
+    "tv": "TV shows",
+    "year": "Release year",
+    "pagination": "Results pages",
+    "previous": "Previous page",
+    "next": "Next page"
   },
   "lists": {
     "label": "My lists",
     "WATCHED": "Watched",
-    "previousSlide": "Previous series",
-    "nextSlide": "Next series",
     "episodeLabel": "Season {season} · Episode {episode}",
     "caughtUp": "All caught up",
     "noWatching": "Select Watching on a series to continue here.",
@@ -37,7 +50,6 @@
     "status": "Watch status",
     "more": "More",
     "rating": "My rating",
-    "saving": "Saving changes…",
     "rateSeries": "Rate this series",
     "finishSeason": "Watch every episode to rate this season.",
     "seasonRating": "Season rating",
@@ -57,7 +69,11 @@
     "error": "Could not save. Please try again.",
     "emptyWant": "Your watchlist is empty.",
     "emptyWatched": "Movies and series you mark as watched will appear here.",
-    "search": "Find a movie or series"
+    "search": "Find a movie or series",
+    "unwatch": "Mark unwatched",
+    "hideEpisodes": "Hide episodes",
+    "showEpisodes": "Show episodes",
+    "seasonWatched": "Season watched"
   },
   "library": {
     "title": "Library",
@@ -141,5 +157,33 @@
     "entry": "Sign in",
     "unavailable": "Yandex sign-in is temporarily unavailable.",
     "continue": "Sign in with Yandex"
+  },
+  "collections": {
+    "heading": "Collections",
+    "name": "Collection name",
+    "create": "Create collection",
+    "save": "Save to library",
+    "unsave": "Remove from library",
+    "publish": "Publish for everyone",
+    "hide": "Make private",
+    "add": "Add",
+    "remove": "Remove",
+    "removeTitle": "Remove {name} from collection",
+    "picker": "Add to collection",
+    "done": "Saved",
+    "error": "Could not save. Try again.",
+    "login": "Sign in to create and save collections",
+    "empty": "No collections yet.",
+    "public": "Public",
+    "private": "Private",
+    "find": "Find a title and add it from its page",
+    "all": "My collections",
+    "included": "Already added",
+    "cancel": "Cancel",
+    "emptyTitle": "No collections contain this title yet."
+  },
+  "slider": {
+    "previous": "Previous slide",
+    "next": "Next slide"
   }
 }

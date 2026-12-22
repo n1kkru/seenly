@@ -49,3 +49,27 @@
     transition: none;
   }
 }
+
+.button[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+  > * { visibility: hidden; }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: button-spin .7s linear infinite;
+    }
+  }
+}
+
+@keyframes button-spin {
+  to { transform: rotate(1turn); }
+}

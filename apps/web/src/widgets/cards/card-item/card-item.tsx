@@ -17,7 +17,7 @@ export type Card = {
   status: Membership;
 };
 
-export async function CardItem({ item, signedIn }: { item: Card; signedIn: boolean }) {
+export async function CardItem({ item, signedIn, from }: { item: Card; signedIn: boolean; from?: string }) {
   const t = await getTranslations("catalogue");
   const { kind, id, name, year, poster, score, status, rating } = item;
 
@@ -32,7 +32,7 @@ export async function CardItem({ item, signedIn }: { item: Card; signedIn: boole
           </span>
         )}
       </div>
-      <Link className="title-card__link" href={"/title/" + kind + "/" + id}>{name}</Link>
+      <Link className="title-card__link" href={{ pathname: "/title/" + kind + "/" + id, query: from ? { from } : {} }}>{name}</Link>
       <p className="title-card__meta">{[t(kind), year].filter(Boolean).join(" · ")}</p>
       <CardStatus kind={kind} id={id} name={name} signedIn={signedIn} status={status} rating={rating} />
     </li>

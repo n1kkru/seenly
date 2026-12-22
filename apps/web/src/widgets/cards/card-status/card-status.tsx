@@ -68,7 +68,7 @@ export function CardStatus({ kind, id, name, status, rating, signedIn }: {
       onKeyDown={event => { if (open && event.key === "Escape") { event.stopPropagation(); close(); } }}>
       <Button ref={trigger} variant="custom" className={`card-status__trigger card-status_variant_${status?.toLowerCase() ?? "none"}`}
         aria-label={`${label} · ${name}`} title={label} aria-expanded={open} aria-controls={open ? menuId : undefined}
-        disabled={pending} onClick={() => setOpen(!open)}>
+        aria-busy={pending} disabled={pending} onClick={() => setOpen(!open)}>
         <span className="card-status__value">
           {visibleRating ? <span className="card-status__rating" aria-hidden="true">{visibleRating}</span> : <StatusIcon status={status} />}
         </span>

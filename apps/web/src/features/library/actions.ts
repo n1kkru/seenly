@@ -137,7 +137,13 @@ export async function updateTracker(target: Target, change: Change) {
 
       const data = change.action === "status"
         ? { status: change.status, statusChangedAt: new Date() }
-        : season === undefined ? { rating: change.score, ratingManual: change.score !== null } : { updatedAt: new Date() };
+        : season !== undefined ? { updatedAt: new Date() } : {
+            rating: change.score,
+            ratingManual: change.score !== null,
+            ...(kind === "movie" && change.score !== null
+              ? { status: "WATCHED" as const, statusChangedAt: new Date() }
+              : {}),
+          };
       const entry = await tx.userTitle.upsert({
         where: { userId_titleId: { userId, titleId } },
         create: { userId, titleId, ...data },

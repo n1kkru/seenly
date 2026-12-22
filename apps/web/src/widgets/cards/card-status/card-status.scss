@@ -53,13 +53,18 @@
   }
 
   svg { display: block; width: 20px; height: 20px; }
-  &__value, &__more { display: grid; place-items: center; }
-  &__more { display: none; }
-  &__trigger:is(:focus-visible, [aria-expanded="true"]) &__value { display: none; }
-  &__trigger:is(:focus-visible, [aria-expanded="true"]) &__more { display: grid; }
+  &__value, &__more {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    transition: opacity $transition;
+  }
+  &__more { opacity: 0; }
+  &__trigger:is(:focus-visible, [aria-expanded="true"]) &__value { opacity: 0; }
+  &__trigger:is(:focus-visible, [aria-expanded="true"]) &__more { opacity: 1; }
   @media (hover: hover) and (pointer: fine) {
-    &__trigger:hover &__value { display: none; }
-    &__trigger:hover &__more { display: grid; }
+    &__trigger:hover &__value { opacity: 0; }
+    &__trigger:hover &__more { opacity: 1; }
   }
   &__rating { font-size: 16px; line-height: 1; font-weight: 700; }
 

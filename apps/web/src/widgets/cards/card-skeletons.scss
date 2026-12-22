@@ -1,0 +1,30 @@
+.card-skeletons {
+  &:not(.title-grid) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  &_releases {
+    @media (width < 1440px) { li:nth-child(n + 5) { display: none; } }
+    @media (width < 720px) { li:nth-child(n + 3) { display: none; } }
+  }
+  @media (width < 720px) {
+    &_watching, &_trailers, &_collections {
+      li:not(:first-child) { display: none; }
+    }
+  }
+}
+
+.card-skeleton {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  &__art { aspect-ratio: 2 / 3; border-radius: 18px; width: 100%; }
+  &__title, &__meta { height: 16px; width: 82%; border-radius: 6px; }
+  &__meta { height: 12px; width: 48%; }
+  &_trailers &__art { aspect-ratio: 16 / 9; }
+  &_watching &__art { aspect-ratio: auto; height: 230px; }
+  &_collections &__art { aspect-ratio: auto; height: 120px; }
+  &_detail &__art { aspect-ratio: auto; height: clamp(320px, 42vw, 480px); }
+}

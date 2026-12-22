@@ -2,8 +2,6 @@ import clsx from 'clsx'
 
 import type { ComponentProps } from 'react'
 
-import { Button } from '../button/button'
-
 import './button-icon.scss'
 
 const icons = {
@@ -12,17 +10,46 @@ const icons = {
   check: 'm5 12 4 4L19 6',
 }
 
-type Props = Omit<ComponentProps<'button'>, 'children'> & {
+type ButtonIconVariant = 'outline' | 'glasses'
+
+type Props = {
+  variant?: ButtonIconVariant
   icon: keyof typeof icons
   'aria-label': string
-}
+} & (
+  (Omit<ComponentProps<'button'>, 'children'> & { href?: never }) |
+  (Omit<ComponentProps<'a'>, 'children'> & { href: string })
+)
 
-export function ButtonIcon({ icon, className, ...props }: Props) {
+export function ButtonIcon({ icon, className, variant = 'outline', ...props }: Props) {
+  const classes = clsx('button-icon', `button-icon_variant_${variant}`, className)
+
+  if (props.href !== undefined)
+    return (
+      <a
+        className={classes}
+        {...props}
+      >
+        <svg
+          viewBox='0 0 24 24'
+          fill='none'
+          stroke='currentColor'
+          strokeWidth='2.5'
+          aria-hidden='true'
+        >
+          <path
+            d={icons[icon]}
+            strokeLinecap='round'
+            strokeLinejoin='round'
+          />
+        </svg>
+      </a>
+    )
   return (
-    <Button
+    <button
+      type='button'
+      className={classes}
       {...props}
-      variant='custom'
-      className={clsx('button-icon', className)}
     >
       <svg
         viewBox='0 0 24 24'
@@ -37,6 +64,6 @@ export function ButtonIcon({ icon, className, ...props }: Props) {
           strokeLinejoin='round'
         />
       </svg>
-    </Button>
+    </button>
   )
 }

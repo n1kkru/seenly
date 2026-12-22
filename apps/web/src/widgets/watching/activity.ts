@@ -12,3 +12,12 @@ export function watchingActivity(watches: Watch[], seasons: Title["seasons"], to
 
   return { activityAt: Math.max(lastWatchedAt, newSeasonAt), newSeason: newSeasonAt > 0 };
 }
+
+export function progress(watches: Watch[], seasons: Title["seasons"]) {
+  const regular = seasons?.filter(s => s.season_number > 0);
+  if (!regular?.length || regular.some(s => s.episode_count == null)) return;
+  const total = regular.reduce((sum, s) => sum + s.episode_count!, 0);
+  const seen = regular.reduce((sum, s) => sum + Math.min(s.episode_count!,
+    watches.filter(w => w.seasonNumber === s.season_number).length), 0);
+  if (total) return { seen, total };
+}

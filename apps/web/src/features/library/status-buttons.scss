@@ -20,7 +20,7 @@
     font-size: 14px;
     font-weight: 600;
     backdrop-filter: blur(12px);
-    transition: background $transition, transform $transition;
+    transition: background-color $transition, color $transition, transform $transition;
     cursor: pointer;
 
     &:disabled { cursor: progress; opacity: .7; }
@@ -34,7 +34,7 @@
   }
 
   svg { width: 18px; height: 18px; flex: none; }
-  [role="status"], [role="alert"] { flex-basis: 100%; font-size: 13px; }
+  [role="alert"] { flex-basis: 100%; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .list-actions button { transition: none !important; }

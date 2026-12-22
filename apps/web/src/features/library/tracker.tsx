@@ -112,6 +112,7 @@ export function EpisodeList({
   const c = useTranslations('catalogue')
   const locale = useLocale()
   const { pending, failed, save } = useTrackerChange(target)
+  const [expanded, setExpanded] = useState(true)
   const states = new Set(watches.map(w => w.episodeNumber))
   const seen = episodes.filter(e => states.has(e.episode_number)).length
   const released = !episodes.some(e => e.air_date && e.air_date > today)
@@ -149,14 +150,26 @@ export function EpisodeList({
           score={score}
         />
       )}
-      <ol className='episodes'>
+      <Button
+        className='episode-tracker__toggle'
+        variant='outline'
+        aria-expanded={expanded}
+        aria-controls='season-episodes'
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? t('hideEpisodes') : t('showEpisodes')}
+        <svg width='16' height='16' viewBox='0 0 16 16' aria-hidden='true'>
+          <path d='m3 6 5 5 5-5' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' />
+        </svg>
+      </Button>
+      <ol className='episodes' id='season-episodes' hidden={!expanded}>
         {episodes.map(({ episode_number: number, name, air_date: airDate, runtime }) => {
           const state = states.has(number) ? 'seen' : undefined
           const future = airDate && airDate > today
           return (
             <li
               key={number}
-              data-state={state}
+              className={state ? 'episodes__item episodes__item_seen' : 'episodes__item'}
             >
               <div>
                 <small>
@@ -174,10 +187,13 @@ export function EpisodeList({
                   <Button
                     variant='custom'
                     disabled={pending}
+                    className='episodes__action'
                     aria-pressed={Boolean(state)}
+                    aria-label={state ? t('unwatch') : t('seen')}
                     onClick={() => save({ action: 'episode', season, episode: number, state: state ? null : 'seen' })}
                   >
-                    {t('seen')}
+                    <span className='episodes__label'>{t('seen')}</span>
+                    {state && <span className='episodes__undo'>{t('unwatch')}</span>}
                   </Button>
                 </div>
               ) : (

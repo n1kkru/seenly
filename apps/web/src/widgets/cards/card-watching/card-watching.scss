@@ -1,0 +1,70 @@
+@use "variables" as *;
+
+.card-watching {
+  min-height: 230px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  color: white;
+  background: #193550;
+  &__image { object-fit: cover; z-index: -2; }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(175deg, #04102208, #041022a8 50%, #041022fa);
+  }
+  &__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    padding: 32px 76px 22px 20px;
+    overflow-wrap: anywhere;
+    &:focus-visible { outline: 3px solid #a0f1d2; outline-offset: -4px; }
+  }
+  &__episode { margin: 10px 0 3px; color: #a0f1d2; font-weight: 600; }
+  &__description, &__date { font-size: 14px; }
+  .card-watching__mark {
+    position: absolute;
+    bottom: 20px;
+    right: 18px;
+    background: #80808080;
+    color: #f0f0f0;
+    &:disabled { cursor: progress; }
+    &:not(:disabled):is(:hover, :focus-visible) { background: #a0f1d2; color: #09382e; }
+  }
+  &__error { position: absolute; top: 8px; left: 8px; padding: 6px; background: #592332; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &__image { transition: transform $transition; }
+    &:hover .card-watching__image { transform: scale(1.045); }
+  }
+  @media (width < 600px) {
+    &__link { padding: 36px 12px 72px; }
+    .card-watching__mark { bottom: 14px; right: 12px; }
+  }
+  &__new {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #a0f1d2;
+    color: #09382e;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+
+  &__progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  &__bar { width: min(45%, 160px); height: 6px; accent-color: #a0f1d2; }
+}

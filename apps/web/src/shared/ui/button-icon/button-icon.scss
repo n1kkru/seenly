@@ -1,4 +1,7 @@
+@use 'variables' as *;
+
 .button-icon {
+  cursor: pointer;
   display: grid;
   place-items: center;
   width: 44px;
@@ -7,7 +10,8 @@
   padding: 0;
   border-radius: 50%;
   background: var(--nav);
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+
+  transition: $transition;
 
   svg {
     display: block;
@@ -17,5 +21,19 @@
 
   &:hover {
     background-color: var(--accent);
+  }
+
+  &_variant {
+    &_outline {
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+      &:hover {
+        color: #fff;
+      }
+    }
+    &_glasses {
+      color: #f0f0f0;
+      background: #80808080;
+    }
   }
 }

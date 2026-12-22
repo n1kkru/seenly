@@ -1,3 +1,6 @@
+import { readFilters, searchQuery } from "@/features/search/filters";
+import { TitleCollections } from "@/widgets/title-collections/title-collections";
+import { seasonBadges } from "@/features/library/season-badges";
 import { Text } from "@/shared/ui/text/text";
 import { Title } from "@/shared/ui/title/title";
 import "@/shared/styles/catalogue.scss";
@@ -6,7 +9,7 @@ import {notFound} from "next/navigation";
 import {getTranslations,setRequestLocale} from "next-intl/server";
 import {Link} from "@/shared/i18n/navigation";
 import {CataloguePoster} from "@/entities/title/ui/catalogue-poster";
-import Image from "next/image";
+import { CardImage } from "@/shared/ui/skeleton/card-image";
 import { StatusButtons } from "@/features/library/status-buttons";
 import { loadTracker } from "@/features/library/read";
 import { EpisodeList, Rating } from "@/features/library/tracker";
@@ -14,13 +17,15 @@ import { overallFromSeasonRatings } from "@seenly/shared";
 import {displayName,getEpisodes,getTitle,isPreview,year,type Episode} from "@/entities/title/api/tmdb";
 
 export default async function TitlePage({params,searchParams}:{
-  params:Promise<{locale:string;type:string;id:string}>;searchParams:Promise<{season?:string|string[]}>;
+  params:Promise<{locale:string;type:string;id:string}>;searchParams:Promise<{season?:string|string[];from?:string|string[]}>;
 }) {
   const {locale,type,id}=await params;
   if((type!=="movie" && type!=="tv") || !/^[1-9]\d{0,9}$/.test(id)) notFound();
   setRequestLocale(locale);
   const t=await getTranslations("catalogue");
-  const back=<Link href="/search"><Text tag="span">← {t("back")}</Text></Link>;
+  const { season, from } = await searchParams;
+  const query = typeof from === "string" ? searchQuery(readFilters(Object.fromEntries(new URLSearchParams(from)))) : {};
+  const back=<Link href={{pathname:"/search",query}}><Text tag="span">← {t("back")}</Text></Link>;
   let title;
   try { title=await getTitle(type,Number(id),locale); }
   catch { return <section className="catalogue">{back}<Text role="alert">{t("error")}</Text></section>; }
@@ -31,7 +36,8 @@ export default async function TitlePage({params,searchParams}:{
   const average = overallFromSeasonRatings(entry?.seasonRatings.map(row => row.rating) ?? []);
   const watches = entry?.title.episodeWatches ?? [];
   const seasons=title.seasons ?? [];
-  const {season}=await searchParams;
+  const badges = seasonBadges(seasons, watches, entry?.seasonRatings ?? []);
+  const lists = await getTranslations("lists");
   const selected=season===undefined ? (seasons.find(s=>s.season_number===1) ?? seasons[0]) : seasons.find(s=>String(s.season_number)===season);
   if(season!==undefined && !selected) notFound();
   let episodes:Episode[]=[];
@@ -63,7 +69,7 @@ export default async function TitlePage({params,searchParams}:{
     {back}
     {isPreview() && <Text size="14" color="secondary">{t("preview")}</Text>}
     <div className="title-layout">
-      {title.backdrop_path && <Image className="title-layout__scene" fill unoptimized loading="eager" alt=""
+      {title.backdrop_path && <CardImage className="title-layout__scene" fill unoptimized loading="eager" alt=""
         src={"https://image.tmdb.org/t/p/w1280" + title.backdrop_path} />}
       <CataloguePoster path={title.poster_path}/>
       <div className="title-layout__summary">
@@ -81,12 +87,23 @@ export default async function TitlePage({params,searchParams}:{
     </div>
     {type==="tv" && <section>
       <Title tag="h2">{t("episodes")}</Title>
-      <nav className="season-tabs" aria-label={t("episodes")}>{seasons.map(s=><Link key={s.season_number}
+      <nav className="season-tabs" aria-label={t("episodes")}>{seasons.map((s, index)=><Link className="season-tabs__tab" key={s.season_number}
         aria-current={s.season_number===selected?.season_number?"page":undefined}
-        href={{pathname:path,query:{season:s.season_number}}} scroll={false}>
+        href={{pathname:path,query:{season:s.season_number,...(typeof from === "string" ? {from} : {})}}} scroll={false}>
         <Text tag="span">{s.name}</Text>
-        {watches.some(w => w.seasonNumber === s.season_number) &&
-          <small> · ✓ {watches.filter(w => w.seasonNumber === s.season_number).length}</small>}
+        {badges[index].score ? (
+          <span className="season-tabs__badge season-tabs__badge_rated">
+            <span className="sr-only">{lists("seasonRating")} </span>{badges[index].score}
+          </span>
+        ) : badges[index].complete && (
+          <span className="season-tabs__badge">
+            <span className="sr-only">{lists("seasonWatched")}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m5 12 4 4L19 6" />
+            </svg>
+          </span>
+        )}
       </Link>)}</nav>
       {seasonFailed ? <Text role="alert">{t("error")}</Text> : !episodes.length ? <Text>{t("empty")}</Text> :
         selected && <EpisodeList key={selected.season_number} target={target} tracking={tracking}
@@ -94,6 +111,7 @@ export default async function TitlePage({params,searchParams}:{
           score={entry?.seasonRatings.find(row => row.seasonNumber === selected.season_number)?.rating ?? null}
           watches={watches.filter(row => row.seasonNumber === selected.season_number)} />}
     </section>}
+    <TitleCollections kind={type} tmdbId={title.id} />
     <footer><a href={"https://www.themoviedb.org/"+type+"/"+id}><Text tag="span">{t("source")} ↗</Text></a><Text tag="small">This product uses the TMDB API but is not endorsed or certified by TMDB.</Text></footer>
   </article>;
 }
