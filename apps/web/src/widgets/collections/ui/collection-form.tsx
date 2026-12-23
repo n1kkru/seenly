@@ -1,28 +1,22 @@
-"use client";
+'use client'
 
-import { useActionState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
-import { changeCollection } from "@/features/library/collections";
-import { Button } from "@/shared/ui/button/button";
+import { useTranslations } from 'next-intl'
+import { CollectionFields } from '@/features/library/collection-fields'
+import { useCollectionForm } from '../model/use-collection-form'
+import { Button } from '@/shared/ui/button/button'
 
-export function CollectionForm({ action, id = "", children, label }: {
-  action: "create" | "save" | "unsave" | "publish" | "hide" | "add" | "remove";
-  id?: string;
-  children?: ReactNode;
-  label?: string;
-}) {
-  const t = useTranslations("collections");
-  const [state, submit, pending] = useActionState(changeCollection, "");
+export function CollectionForm() {
+  const t = useTranslations('collections')
+  const { open, setOpen, result, submit, pending } = useCollectionForm()
+  if (!open) return <Button variant="outline" onClick={() => setOpen(true)}>+ {t('create')}</Button>
   return <form className="collection-form" action={submit}>
-    <input type="hidden" name="action" value={action} />
-    <input type="hidden" name="collection" value={id} />
-    {children}
-    {(action === "create" || (action === "add" && !id)) &&
-      <input name="name" required maxLength={80} pattern=".*\S.*" placeholder={t("name")} aria-label={t("name")} />}
-    <Button type="submit" variant={action === "remove" ? "text" : "outline"} disabled={pending} aria-label={label}>
-      {pending ? "…" : t(action)}
-    </Button>
-    {state === "error" && <span role="alert">{t("error")}</span>}
-    {state === "done" && (action === "create" || (action === "add" && !id)) && <span role="status">{t("done")}</span>}
-  </form>;
+    <input type="hidden" name="action" value="create" />
+    <input type="hidden" name="collection" value="" />
+    <CollectionFields />
+    {result === 'error' && <p role="alert">{t('error')}</p>}
+    <div className="collection-form__actions">
+      <Button disabled={pending} variant="outline" onClick={() => setOpen(false)}>{t('cancel')}</Button>
+      <Button disabled={pending} aria-busy={pending} type="submit">{t('create')}</Button>
+    </div>
+  </form>
 }

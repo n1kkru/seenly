@@ -54,7 +54,7 @@ export function Slider({ title, className = '', autoPlay = false, children }: Pr
     dragged.current = false
     if (!overflow || event.pointerType !== 'mouse' || event.button !== 0) return
     const target = event.target as HTMLElement
-    if (target.closest('button')) return
+    if (target.closest('button:not([data-slider-drag])')) return
     // Keep a mouse drag from focusing the link and suspending autoplay.
     event.preventDefault()
     target.setPointerCapture(event.pointerId)

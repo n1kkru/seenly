@@ -1,53 +1,23 @@
-@use "variables" as *;
-
 .collections {
   overflow-wrap: anywhere;
-  summary { cursor: pointer; font-weight: 650; padding: 10px 0; }
-  a:not(.button) {
-    color: var(--accent);
-    text-decoration: underline transparent;
-    transition: text-decoration-color $transition;
-    &:hover { text-decoration-color: currentColor; }
-  }
-}
-.collections__items {
-  display: grid;
-  align-items: start;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 16px;
-  margin: 16px 0;
-  article {
-    padding: 14px 20px;
-    background: var(--nav);
-    border-radius: 18px;
-  }
-  details div {
+  &__header, .collection-form__actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    margin-bottom: 8px;
+    gap: 12px;
   }
-  small { color: var(--muted); }
-}
-.collection-form {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 8px 0;
-  input:not([type="hidden"]) {
-    width: min(100%, 290px);
-    padding: 10px 14px;
-    border-radius: 14px;
-    border: 1px solid var(--muted);
+  &__items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 16px 0;
   }
-  [role="alert"] { color: var(--foreground); }
+  > a, &__header > a { color: var(--accent); }
 }
 
-.collections__preview {
-  display: flex;
-  gap: 6px;
-  margin-top: 12px;
-  img { width: min(22%, 86px); aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; }
+.collection-form {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 480px);
 }

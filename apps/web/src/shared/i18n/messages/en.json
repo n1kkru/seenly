@@ -180,7 +180,18 @@
     "all": "My collections",
     "included": "Already added",
     "cancel": "Cancel",
-    "emptyTitle": "No collections contain this title yet."
+    "emptyTitle": "No collections contain this title yet.",
+    "description": "Collection description",
+    "close": "Close",
+    "edit": "Edit",
+    "apply": "Save",
+    "more": "{count} more",
+    "count": "{count} in collection",
+    "noStatus": "No status",
+    "similar": "Similar movies and shows",
+    "noSimilar": "No recommendations yet.",
+    "addTitle": "Add “{name}” to collection",
+    "move": "Move “{name}” by dragging or using the up and down arrows"
   },
   "slider": {
     "previous": "Previous slide",

@@ -1,0 +1,14 @@
+.collection-fields {
+  display: grid;
+  gap: 10px;
+  input, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    color: var(--foreground);
+    background: var(--background);
+    border-radius: 12px;
+    border: 1px solid var(--muted);
+    resize: vertical;
+    font: inherit;
+  }
+}

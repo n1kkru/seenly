@@ -1,0 +1,1 @@
+ALTER TABLE "Collection" ADD COLUMN "description" VARCHAR(600) NOT NULL DEFAULT '';

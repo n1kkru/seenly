@@ -35,6 +35,5 @@
     &:has(:disabled) { color: var(--muted); cursor: default; }
     &:has(:checked), &:has(:enabled):hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
   }
-  &__name { margin-top: 10px; padding: 10px; border: 1px solid var(--muted); border-radius: 12px; width: 100%; }
   &__actions { display: flex; justify-content: flex-end; gap: 10px; }
 }

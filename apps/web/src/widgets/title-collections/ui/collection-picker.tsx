@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useId, useRef } from 'react'
 import type { Kind } from '@/entities/title/api/tmdb'
 import { useCollectionPicker, type PickerList } from '../model/use-collection-picker'
+import { CollectionFields } from '@/features/library/collection-fields'
 import { Button } from '@/shared/ui/button/button'
 
 type Props = {
@@ -41,8 +42,7 @@ export function CollectionPicker({ kind, tmdbId, lists }: Props) {
             <input type="radio" name="collection" value="" checked={!selected} onChange={() => setSelected('')} />
             {t('create')}
           </label>
-          {!selected && <input className="collection-picker__name" name="name" required maxLength={80}
-            pattern=".*\S.*" placeholder={t('name')} aria-label={t('name')} />}
+          {!selected && <CollectionFields />}
         </div>
         {error && <p role="alert">{t('error')}</p>}
         <div className="collection-picker__actions">

@@ -1,0 +1,154 @@
+@use "variables" as *;
+
+body:has(.collection-details[open]) { overflow: hidden; }
+
+.collection-details {
+  margin: auto;
+  width: min(860px, 100% - 24px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 32%, transparent) transparent;
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 32%, transparent); border-radius: 6px; }
+  overscroll-behavior: contain;
+  background: var(--nav);
+  color: var(--foreground);
+  border: none;
+  border-radius: 24px;
+  padding: 0;
+  overflow-wrap: anywhere;
+  &::backdrop { background: #020813a8; backdrop-filter: blur(5px); }
+  &__content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(16px, 4vw, 32px); }
+  &__header, &__actions { display: flex; align-items: center; gap: 10px; }
+  &__header { justify-content: space-between; font-size: clamp(20px, 4vw, 28px); }
+  &__actions { flex-wrap: wrap; }
+  form &__actions { margin-top: 12px; }
+  small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  &__description { white-space: pre-line; line-height: 1.55; }
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--background);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    transition: color $transition, background-color $transition;
+    &:hover { color: white; background: var(--bg-accent); }
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+    .catalogue-poster { width: 46px; height: 69px; border-radius: 7px; }
+  }
+  &__name {
+    flex: 1;
+    font-weight: 650;
+    small { margin-top: 4px; }
+    a { color: var(--foreground); transition: color $transition; }
+    a:hover { color: var(--accent); }
+  }
+  &__status {
+    color: var(--muted);
+    font-size: 13px;
+    &[data-active="true"] {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent);
+      border-radius: 16px;
+      padding: 4px 10px;
+    }
+  }
+  &__similar { margin-top: 14px; }
+  &__similar .slider__rail {
+    --slides: 5;
+    @container (width < 660px) { --slides: 3; }
+    @container (width < 440px) { --slides: 2; }
+  }
+  &__handle {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    color: var(--muted);
+    font-size: 24px;
+    padding: 8px 4px;
+    transition: color $transition;
+    &:hover { color: var(--accent); }
+    &:active { cursor: grabbing; }
+  }
+  &__row[data-dragging] {
+    position: relative;
+    z-index: 1;
+    background: var(--nav);
+    opacity: .8;
+    box-shadow: 0 4px 16px #001c3320;
+  }
+  &__row[data-drop="before"] { box-shadow: inset 0 3px var(--accent); }
+  &__row[data-drop="after"] { box-shadow: inset 0 -3px var(--accent); }
+  &__art {
+    display: block;
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    .catalogue-poster { height: 100%; }
+  }
+  &__score {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    background: #081728df;
+    color: white;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  &__plus {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #061225ab;
+    color: white;
+    font-size: 68px;
+    opacity: 0;
+    transition: opacity $transition;
+  }
+  &__suggestion {
+    width: 100%;
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    text-align: left;
+    cursor: pointer;
+    &:is(:hover, :focus-visible) .collection-details__plus { opacity: 1; }
+    &:disabled { cursor: progress; }
+  }
+  @media (hover: none) {
+    &__plus { inset: auto 8px 8px auto; width: 36px; height: 36px; border-radius: 50%; opacity: 1; font-size: 26px; }
+  }
+  @media (width <= 560px) {
+    &__row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      gap: 6px;
+      &:has(.collection-details__handle) {
+        grid-template-columns: auto 40px minmax(0, 1fr) auto;
+        .collection-details__handle { grid-area: 1 / 1 / 3; }
+        .collection-details__icon { grid-column: 4; }
+        .collection-details__status { grid-column: 3; }
+        .catalogue-poster { grid-column: 2; width: 40px; height: 60px; }
+      }
+      .catalogue-poster { grid-row: 1 / 3; }
+      .collection-details__icon { grid-area: 1 / 3 / 3; }
+    }
+    &__status { grid-column: 2; justify-self: start; }
+  }
+}

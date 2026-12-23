@@ -1,0 +1,1 @@
+ALTER TABLE "Collection" ADD COLUMN "titleOrder" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];

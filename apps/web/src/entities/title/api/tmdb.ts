@@ -1,8 +1,11 @@
 import "server-only";
 import { samples, sampleEpisodes } from "./catalogue-samples";
+import { isPublicTitle, normalizeQuery, rankedPage } from "./search";
 
 export type Kind = "movie" | "tv";
 export type Title = {
+  adult?: boolean;
+  popularity?: number;
   runtime?: number | null;
   episode_run_time?: number[];
   status?: string;
@@ -44,17 +47,16 @@ type SearchOptions = { q: string; type: Kind | "all"; year: string; page: number
 export async function searchTitles({ q, type, year: releaseYear, page }: SearchOptions, locale: string): Promise<{ results: Title[]; pages: number }> {
   if (isPreview()) {
     const ids = new Set([...samples("ru"), ...samples("en")]
-      .filter(item => displayName(item).toLowerCase().includes(q.toLowerCase())).map(item => item.id));
+      .filter(item => normalizeQuery(displayName(item)).includes(normalizeQuery(q))).map(item => item.id));
     const results = samples(locale).filter(item => ids.has(item.id) && (type === "all" || item.media_type === type)
       && (!releaseYear || year(item) === releaseYear));
     return { results, pages: 1 };
   }
 
-  async function load(kind: Kind | "multi") {
-    const params: Record<string, string> = { page: String(page) };
+  async function load(kind: Kind | "multi", page: number) {
+    const params: Record<string, string> = { page: String(page), include_adult: "false" };
     if (q) {
       params.query = q;
-      params.include_adult = "true";
     } else {
       params.sort_by = "popularity.desc";
     }
@@ -64,26 +66,30 @@ export async function searchTitles({ q, type, year: releaseYear, page }: SearchO
     const results = (data?.results ?? [])
       .map(item => kind === "multi" ? item : { ...item, media_type: kind })
       .filter(item => (item.media_type === "movie" || item.media_type === "tv")
-        && (!releaseYear || year(item) === releaseYear));
+        && isPublicTitle(item) && (!releaseYear || year(item) === releaseYear));
     return { results, pages: Math.min(500, data?.total_pages ?? 0) };
   }
 
-  if (type !== "all") return load(type);
-  if (q && !releaseYear) return load("multi");
+  async function loadPage(page: number) {
+    if (type !== "all") return load(type, page);
+    if (q && !releaseYear) return load("multi", page);
 
-  // Multi-search cannot constrain both movie and TV premiere years.
-  const [movies, shows] = await Promise.all([load("movie"), load("tv")]);
-  const results: Title[] = [];
-  for (let i = 0; i < Math.max(movies.results.length, shows.results.length); i++) {
-    if (movies.results[i]) results.push(movies.results[i]);
-    if (shows.results[i]) results.push(shows.results[i]);
+    // Multi-search cannot constrain both movie and TV premiere years.
+    const [movies, shows] = await Promise.all([load("movie", page), load("tv", page)]);
+    const results: Title[] = [];
+    for (let i = 0; i < Math.max(movies.results.length, shows.results.length); i++) {
+      if (movies.results[i]) results.push(movies.results[i]);
+      if (shows.results[i]) results.push(shows.results[i]);
+    }
+    return { results, pages: Math.max(movies.pages, shows.pages) };
   }
-  return { results, pages: Math.max(movies.pages, shows.pages) };
+  return q ? rankedPage(q, page, loadPage) : loadPage(page);
 }
 
-export function getTitle(kind:Kind,id:number,locale:string):Promise<Title|null> {
-  if (isPreview()) return Promise.resolve(samples(locale).find(x=>x.id===id && x.media_type===kind) ?? null);
-  return request(kind+"/"+id,locale,{append_to_response:"credits,videos"});
+export async function getTitle(kind:Kind,id:number,locale:string):Promise<Title|null> {
+  if (isPreview()) return samples(locale).find(x=>x.id===id && x.media_type===kind) ?? null;
+  const item = await request<Title>(kind+"/"+id,locale,{append_to_response:"credits,videos"});
+  return item && isPublicTitle(item) ? item : null;
 }
 export async function getEpisodes(id:number,season:number,locale:string):Promise<Episode[]> {
   if (isPreview()) return sampleEpisodes(season,locale);
@@ -99,11 +105,11 @@ export async function discover(kind: Kind, locale: string, upcoming = false) {
   const from = day(upcoming ? 1 : -29);
   const to = day(upcoming ? 180 : 0);
   const data = await request<{ results: Title[] }>("discover/" + kind, locale, {
-    [date + ".gte"]: from, [date + ".lte"]: to, sort_by: "popularity.desc",
+    [date + ".gte"]: from, [date + ".lte"]: to, sort_by: "popularity.desc", include_adult: "false",
   });
   return (data?.results ?? []).filter(item => {
     const released = kind === "movie" ? item.release_date : item.first_air_date;
-    return released && released >= from && released <= to;
+    return isPublicTitle(item) && released && released >= from && released <= to;
   });
 }
 
@@ -112,4 +118,12 @@ export async function movieTrailer(id: number, locale: string) {
     include_video_language: locale === "ru" ? "ru,en" : "en",
   });
   return data?.results.find(v => v.type === "Trailer" && v.site === "YouTube" && /^[\w-]+$/.test(v.key))?.key;
+}
+
+export async function similarTitles(kind: Kind, id: number, locale: string) {
+  if (isPreview()) return [];
+  const path = kind + "/" + id;
+  const data = await request<{ results: Title[] }>(path + "/recommendations", locale);
+  const items = data?.results?.length ? data : await request<{ results: Title[] }>(path + "/similar", locale);
+  return (items?.results ?? []).filter(item => isPublicTitle(item) && item.poster_path);
 }

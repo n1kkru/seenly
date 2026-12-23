@@ -146,6 +146,8 @@ model Collection {
   id        String   @id @default(cuid())
   ownerId   String
   name      String   @db.VarChar(80)
+  description String @default("") @db.VarChar(600)
+  titleOrder String[] @default([])
   published Boolean  @default(false)
   updatedAt DateTime @updatedAt
   owner     User     @relation("Author", fields: [ownerId], references: [id], onDelete: Cascade)
