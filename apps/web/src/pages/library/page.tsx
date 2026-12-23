@@ -6,7 +6,7 @@ import { auth } from '@/features/auth/server'
 import { Link } from '@/shared/i18n/navigation'
 import { Text } from '@/shared/ui/text/text'
 import { Title } from '@/shared/ui/title/title'
-import { PersonalLists } from '@/widgets/personal-lists/personal-lists'
+import { PersonalLists } from '@/widgets/personal-lists'
 
 export default async function LibraryPage({
   params,

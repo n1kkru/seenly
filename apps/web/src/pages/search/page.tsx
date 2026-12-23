@@ -7,7 +7,7 @@ import { SearchForm } from '@/features/search/search-form'
 import { SearchPosition } from '@/features/search/search-position'
 import { Link } from '@/shared/i18n/navigation'
 import { Title } from '@/shared/ui/title/title'
-import { TitleGrid } from '@/widgets/title-grid/title-grid'
+import { TitleGrid } from '@/widgets/title-grid'
 import { CardSkeletons } from '@/widgets/cards/card-skeletons'
 import './search.scss'
 

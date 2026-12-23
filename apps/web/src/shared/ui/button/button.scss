@@ -1,8 +1,16 @@
-@use "variables" as *;
+@use 'variables' as *;
 
 .button {
   cursor: pointer;
   transition: $transition;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
 
   &:disabled {
     cursor: default;
@@ -14,16 +22,6 @@
     outline-offset: 3px;
   }
 
-  &:not(.button_variant_custom) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-  }
   &_variant_primary {
     color: var(--background);
     background: var(--foreground);
@@ -32,7 +30,9 @@
     border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
   }
   &_variant_text {
-    color: var(--accent);
+    color: var(--text);
+    background-color: transparent;
+    padding: 0;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -40,22 +40,27 @@
       background: var(--bg-accent-hover);
       color: white;
     }
-    &_variant_outline:hover,
-    &_variant_text:hover {
+    &_variant_outline:hover {
       background: color-mix(in srgb, currentColor 8%, transparent);
     }
+    &_variant_text:hover {
+      color: var(--accent);
+    }
   }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 }
 
-.button[aria-busy="true"] {
+.button[aria-busy='true'] {
   position: relative;
   cursor: progress;
-  > * { visibility: hidden; }
+  > * {
+    visibility: hidden;
+  }
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     margin: auto;
@@ -65,11 +70,13 @@
     border: 2px solid currentColor;
     border-right-color: transparent;
     @media (prefers-reduced-motion: no-preference) {
-      animation: button-spin .7s linear infinite;
+      animation: button-spin 0.7s linear infinite;
     }
   }
 }
 
 @keyframes button-spin {
-  to { transform: rotate(1turn); }
+  to {
+    transform: rotate(1turn);
+  }
 }

@@ -2,6 +2,7 @@
   --background: #f6f6f4;
   --foreground: #171717;
   --muted: #5c5c5c;
+  --text: #000;
   --accent: #1d4ed8;
   --nav: #fff;
   --bg-accent: #002f55;
@@ -12,6 +13,7 @@
   --background: #0c0c0c;
   --foreground: #ededed;
   --muted: #a3a3a3;
+  --text: #fff;
   --accent: #93c5fd;
   --nav: #141414;
   --bg-accent: #002f55;
@@ -25,5 +27,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --transition: 0s; }
+  :root {
+    --transition: 0s;
+  }
 }

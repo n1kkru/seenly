@@ -1,5 +1,5 @@
 import { readFilters, searchQuery } from "@/features/search/filters";
-import { TitleCollections } from "@/widgets/title-collections/title-collections";
+import { TitleCollections } from "@/widgets/title-collections";
 import { seasonBadges } from "@/features/library/season-badges";
 import { Text } from "@/shared/ui/text/text";
 import { Title } from "@/shared/ui/title/title";

@@ -12,6 +12,8 @@ import { type Target, updateTracker } from './actions'
 
 import './tracker.scss'
 
+import { Text } from '@/shared/ui/text/text'
+
 export function useTrackerChange(target: Omit<Target, 'locale'>, ratingPath?: string) {
   const locale = useLocale()
   const [pending, start] = useTransition()
@@ -53,6 +55,7 @@ export function Rating({
   const { pending, failed, save } = useTrackerChange(target)
   const prompt = watched && !score && target.kind === 'tv'
   const label = season !== undefined ? t('seasonRating') : prompt ? t('rateSeries') : t('rating')
+
   return (
     <fieldset
       className='rating-picker'
@@ -60,30 +63,38 @@ export function Rating({
       id={season === undefined ? 'overall-rating' : undefined}
       tabIndex={season === undefined ? -1 : undefined}
     >
-      <legend aria-live='polite'>
+      <Text
+        size={'18'}
+        aria-live='polite'
+      >
         {label} {score ? score + '/10' : automatic ? t('average', { score: automatic }) : ''}
-      </legend>
-      <div>
-        {Array.from({ length: 10 }, (_, index) => index + 1).map(value => (
+      </Text>
+
+      <div className='flex shrink-0 gap-2'>
+        <div className='rating-picker__rating'>
+          {Array.from({ length: 10 }, (_, index) => index + 1).map(value => (
+            <Button
+              className='rating-picker__value'
+              variant='custom'
+              key={value}
+              aria-pressed={score === value}
+              onClick={() => save({ action: 'rating', score: value, season })}
+            >
+              {value}
+            </Button>
+          ))}
+        </div>
+        {score && (
           <Button
-            variant='custom'
-            key={value}
-            aria-pressed={score === value}
-            onClick={() => save({ action: 'rating', score: value, season })}
+            variant='text'
+            className='rating-picker__reset'
+            onClick={() => save({ action: 'rating', score: null, season })}
           >
-            {value}
+            {automatic ? t('resetAverage') : t('clearRating')}
           </Button>
-        ))}
+        )}
       </div>
-      {score && (
-        <Button
-          variant='custom'
-          className='rating-picker__reset'
-          onClick={() => save({ action: 'rating', score: null, season })}
-        >
-          {automatic ? t('resetAverage') : t('clearRating')}
-        </Button>
-      )}
+
       {failed && <p role='alert'>{t('error')}</p>}
     </fieldset>
   )
@@ -158,11 +169,26 @@ export function EpisodeList({
         onClick={() => setExpanded(!expanded)}
       >
         {expanded ? t('hideEpisodes') : t('showEpisodes')}
-        <svg width='16' height='16' viewBox='0 0 16 16' aria-hidden='true'>
-          <path d='m3 6 5 5 5-5' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' />
+        <svg
+          width='16'
+          height='16'
+          viewBox='0 0 16 16'
+          aria-hidden='true'
+        >
+          <path
+            d='m3 6 5 5 5-5'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='2'
+            strokeLinecap='round'
+          />
         </svg>
       </Button>
-      <ol className='episodes' id='season-episodes' hidden={!expanded}>
+      <ol
+        className='episodes'
+        id='season-episodes'
+        hidden={!expanded}
+      >
         {episodes.map(({ episode_number: number, name, air_date: airDate, runtime }) => {
           const state = states.has(number) ? 'seen' : undefined
           const future = airDate && airDate > today

@@ -8,13 +8,13 @@ import { auth } from '@/features/auth/server'
 import { Button } from '@/shared/ui/button/button'
 import { Text } from '@/shared/ui/text/text'
 import { Title } from '@/shared/ui/title/title'
-import { HomeTrailers } from '@/widgets/home-trailers/home-trailers'
-import { Collections } from '@/widgets/personal-lists/collections'
-import { Premieres } from '@/widgets/premieres/premieres'
+import { HomeTrailers } from '@/widgets/home-trailers'
+import { Collections } from '@/widgets/collections'
+import { Premieres } from '@/widgets/premieres'
 import { CardSkeletons } from '@/widgets/cards/card-skeletons'
-import { Watching } from '@/widgets/watching/watching'
+import { Watching } from '@/widgets/watching'
 
-import { Releases } from './discovery'
+import { HomeReleases } from '@/widgets/home-releases'
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -67,7 +67,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </section>
         }
       >
-        <Releases locale={locale} />
+        <HomeReleases locale={locale} />
       </Suspense>
       <Suspense
         fallback={

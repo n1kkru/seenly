@@ -1,0 +1,16 @@
+.home-releases .slider__rail {
+  --slides: 2;
+  align-items: start;
+  @container (width >= 520px) {
+    --slides: 3;
+  }
+  @container (width >= 720px) {
+    --slides: 4;
+  }
+  @container (width >= 920px) {
+    --slides: 5;
+  }
+  @container (width >= 1120px) {
+    --slides: 6;
+  }
+}

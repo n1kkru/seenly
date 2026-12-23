@@ -33,6 +33,15 @@ apps/
       pages/               home, search, title, library, login, profile,
                            public-profile, settings
       widgets/
+        cards/             группа отдельных виджетов карточек
+        collections/       подборки на главной, в библиотеке и карточке
+        personal-lists/    списки библиотеки по статусам
+        title-collections/ выбор подборки для фильма или сериала
+        title-grid/        сетка фильмов и сериалов
+        watching/          продолжение просмотра
+        premieres/         ближайшие серии
+        home-releases/     новинки
+        home-trailers/     трейлеры будущих фильмов
         navigation/        боковая навигация и нижние вкладки
       features/
         auth/              вход через Яндекс, сессия и серверный Auth.js
@@ -55,6 +64,8 @@ packages/
 Для нового экрана создайте модуль в `src/pages` и экспортируйте его из соответствующего `app/.../page.tsx`. Например, маршрут `app/[locale]/search/page.tsx` открывает экран `src/pages/search/page.tsx`, который использует каталог из `entities/title`. Корневой `pages/` резервирует имя Pages Router, чтобы Next.js не публиковал модули FSD как дополнительные URL.
 
 Зависимости направлены сверху вниз: `app → pages → widgets → features → entities → shared`. Слой может обращаться напрямую к любому нижележащему. Например, `src/app` передаёт навигационный виджет в общий `shared/layouts/PageLayout` как параметры. Публичные ресурсы с постоянным URL храните в `public/`; для изображений, импортируемых в код и общих для нескольких экранов, используйте `shared/assets/` при их появлении.
+
+Правила структуры виджетов описаны в [AGENT.md](./AGENT.md). Внешний импорт проходит через `index.ts` виджета. Например, `import { Collections } from '@/widgets/collections'`.
 
 ## Локальный запуск
 

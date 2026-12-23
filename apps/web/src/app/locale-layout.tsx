@@ -8,7 +8,7 @@ import { Providers } from '@/app/providers'
 import { auth } from '@/features/auth/server'
 import { routing } from '@/shared/i18n/routing'
 import { PageLayout } from '@/shared/layouts/page-layout'
-import { Navigation } from '@/widgets/navigation/navigation'
+import { Navigation } from '@/widgets/navigation'
 
 import '@/shared/styles/globals.css'
 import '@/shared/styles/globals.scss'
